@@ -1,7 +1,6 @@
 {
 	"name": "frontweave",
 	"version": "0.1.0-alpha.0",
-	"private": true,
 	"description": "Micro-frontends for Vite: React, Vue, Svelte and Angular apps in one page, each developed and deployed on its own.",
 	"keywords": [
 		"micro-frontend",

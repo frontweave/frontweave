@@ -291,7 +291,7 @@ describe('mfe check popups', () => {
 });
 
 describe('mfe check of deployed remotes', () => {
-	type Deployment = { exposes?: string[]; cors?: boolean; status?: number };
+	type Deployment = { exposes?: string[]; cors?: boolean | 'with origin'; status?: number };
 
 	const serve = async (name: string, { exposes = ['App'], cors = true, status = 200 }: Deployment = {}) => {
 		const requests: string[] = [];
@@ -299,7 +299,7 @@ describe('mfe check of deployed remotes', () => {
 			requests.push(request.url ?? '');
 			response.writeHead(status, {
 				'content-type': 'application/json',
-				...(cors ? { 'access-control-allow-origin': '*' } : {}),
+				...(cors === true || (cors === 'with origin' && request.headers.origin !== undefined) ? { 'access-control-allow-origin': '*' } : {}),
 			});
 			response.end(
 				JSON.stringify({
@@ -355,6 +355,15 @@ describe('mfe check of deployed remotes', () => {
 		expect(problemsOf(lines, 'warning', 'team')).toEqual([]);
 		expectFixes(lines);
 		expect(code).toBe(0);
+	});
+
+	it('accepts a deployed remote that allows an origin only when the request has one', async () => {
+		const orders = await serve('orders', { cors: 'with origin' });
+		const team = await serve('team');
+
+		const { lines } = await checkDeployed(orders.url, team.url);
+
+		expect(problemLines(lines)).toEqual([]);
 	});
 
 	it('warns when the deployed remote is unreachable', async () => {

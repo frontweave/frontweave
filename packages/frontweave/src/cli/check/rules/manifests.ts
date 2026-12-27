@@ -1,7 +1,7 @@
-import { remoteUrlVariable } from '../../../config/index.js';
+import { remoteUrlVariable, type AppConfig } from '../../../config/index.js';
 import { expectedExposeNames } from '../exposes.js';
 import { fetchManifest } from '../../manifest.js';
-import { remoteEnvUrl } from '../../remoteUrls.js';
+import { localUrl, remoteEnvUrl } from '../../remoteUrls.js';
 import type { ListedRemote } from '../../workspace.js';
 import type { Problem } from '../problem.js';
 
@@ -19,12 +19,12 @@ const missingCorsProblem = (name: string, url: string): Problem => ({
 	fix: `serve ${name} with CORS enabled for the shell origin`,
 });
 
-const checkRemoteManifest = async ({ name, remote }: ListedRemote): Promise<Problem[]> => {
+const checkRemoteManifest = async ({ name, remote }: ListedRemote, shellOrigin: string): Promise<Problem[]> => {
 	const url = remoteEnvUrl(name) ?? remote.url;
 	if (url === undefined) {
 		return [];
 	}
-	const manifest = await fetchManifest(url);
+	const manifest = await fetchManifest(url, shellOrigin);
 	if (manifest === undefined) {
 		return [
 			{
@@ -41,5 +41,5 @@ const checkRemoteManifest = async ({ name, remote }: ListedRemote): Promise<Prob
 	return [...exposesProblems, ...corsProblems];
 };
 
-export const checkManifests = async (remotes: readonly ListedRemote[]): Promise<Problem[]> =>
-	(await Promise.all(remotes.map((remote) => checkRemoteManifest(remote)))).flat();
+export const checkManifests = async (remotes: readonly ListedRemote[], shell: AppConfig): Promise<Problem[]> =>
+	(await Promise.all(remotes.map((remote) => checkRemoteManifest(remote, new URL(shell.url ?? localUrl(shell.port)).origin)))).flat();

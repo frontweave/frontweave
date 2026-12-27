@@ -18,9 +18,10 @@ const readExposeKeys = (manifest: JsonObject): string[] => {
 	return Array.isArray(exposes) ? exposes.flatMap((entry: unknown) => exposeKeys(entry)) : [];
 };
 
-export const fetchManifest = async (baseUrl: string): Promise<RemoteManifest | undefined> => {
+export const fetchManifest = async (baseUrl: string, origin?: string): Promise<RemoteManifest | undefined> => {
 	try {
 		const response = await fetch(`${baseUrl.replace(/\/$/, '')}/mf-manifest.json`, {
+			headers: origin === undefined ? {} : { origin },
 			signal: AbortSignal.timeout(MANIFEST_TIMEOUT_MS),
 		});
 		if (!response.ok) {

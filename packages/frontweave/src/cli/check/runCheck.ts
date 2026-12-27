@@ -33,7 +33,7 @@ export const runCheck = async (offline: boolean, io: CliIo, loaded: LoadedConfig
 		...remotes.flatMap((target) => checkRemote(target, context)),
 		...checkTailwindPrefixes(remotes),
 		...listed.flatMap(checkDeployedUrl),
-		...(offline ? [] : await checkManifests(listed)),
+		...(offline ? [] : await checkManifests(listed, loaded.config.shell)),
 	];
 	printReport([shell.name, ...listed.map(({ name }) => name)], problems, io);
 	return problems.some(({ level }) => level === 'error') ? 1 : 0;
