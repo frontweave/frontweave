@@ -1,9 +1,6 @@
 import { inject, type ComputedRef, type InjectionKey } from 'vue';
-import type { Cart, Platform } from '@demo/platform';
-import type { Navigator } from 'mfe-flow/router';
+import type { Cart } from '@demo/platform';
 
-export const platformKey: InjectionKey<Platform> = Symbol('platform');
-export const navigatorKey: InjectionKey<Navigator> = Symbol('navigator');
 export const orderCartKey: InjectionKey<ComputedRef<Cart | undefined>> = Symbol('order-cart');
 
 const requireInjection = <T>(key: InjectionKey<T>, name: string): T => {
@@ -13,10 +10,6 @@ const requireInjection = <T>(key: InjectionKey<T>, name: string): T => {
 	}
 	return value;
 };
-
-export const usePlatform = (): Platform => requireInjection(platformKey, 'Platform');
-
-export const useNavigator = (): Navigator => requireInjection(navigatorKey, 'Navigator');
 
 export const useOrderCart = (): Cart => {
 	const cart = requireInjection(orderCartKey, 'Order cart').value;

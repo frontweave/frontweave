@@ -1,8 +1,19 @@
+import type { RegisteredPlatform } from '../index.js';
 import type { Navigator } from '../router/types.js';
+
+export type PlatformOption = unknown extends RegisteredPlatform
+	? { platform?: RegisteredPlatform }
+	: { platform: RegisteredPlatform };
+
+export type AppContext = {
+	platform: RegisteredPlatform;
+	navigator: Navigator;
+};
 
 export type MountContext<Props extends object> = {
 	element: HTMLElement;
 	navigator: Navigator;
+	platform: RegisteredPlatform;
 	props: Props;
 	onError(error: unknown): void;
 };
@@ -21,7 +32,7 @@ export type RemoteAppMount<Props extends object> = {
 	unmount(): void;
 };
 
-export type MountRemoteAppOptions<Props extends object> = {
+export type MountRemoteAppOptions<Props extends object> = PlatformOption & {
 	container: HTMLElement;
 	load(): Promise<RemoteApp<Props>>;
 	navigator: Navigator;

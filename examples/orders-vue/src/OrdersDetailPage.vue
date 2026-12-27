@@ -2,9 +2,10 @@
 import { computed, provide, watch } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
 import { fetchCart, type Breadcrumb } from '@demo/platform';
+import { useNavigator, usePlatform } from 'mfe-flow/vue';
 import LoadStatus from './LoadStatus.vue';
 import { findCartProduct } from './cart';
-import { orderCartKey, useNavigator, usePlatform } from './context';
+import { orderCartKey } from './context';
 import { toRouteId } from './routeParams';
 import { useLoader } from './useLoader';
 

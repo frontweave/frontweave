@@ -1,8 +1,7 @@
-import { Component, inject, resource } from '@angular/core';
+import { Component, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { fetchCarts, formatPrice } from '@demo/platform';
-import { injectStore } from 'mfe-flow/angular';
-import { PlatformService } from './platform.service';
+import { injectPlatform, injectStore } from 'mfe-flow/angular';
 
 @Component({
 	selector: 'app-billing-list-page',
@@ -31,7 +30,7 @@ import { PlatformService } from './platform.service';
 	],
 })
 export class BillingListPageComponent {
-	private readonly platform = inject(PlatformService).current();
+	private readonly platform = injectPlatform();
 	protected readonly currency = injectStore(this.platform.currency);
 	protected readonly formatPrice = formatPrice;
 	protected readonly invoices = resource({

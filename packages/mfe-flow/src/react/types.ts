@@ -1,4 +1,6 @@
-import type { ComponentType, ReactNode } from 'react';
+import type { ComponentType, ReactElement, ReactNode } from 'react';
+import type { PlatformOption } from '../app/types.js';
+import type { RemoteModule, RemoteName, RemoteProps } from '../index.js';
 import type { Navigator } from '../router/types.js';
 import type { Remotes } from '../runtime/index.js';
 
@@ -10,13 +12,27 @@ export type LazyRemoteOptions = {
 	error?: ComponentType<RemoteErrorProps>;
 };
 
-export type RemoteAppViewProps = {
+export type RemoteViewOptions = PlatformOption & {
 	remotes: Remotes;
-	remote: string;
-	module: string;
 	navigator: Navigator;
 	basePath: string;
-	props?: object;
 	loading?: ReactNode;
 	error?: ComponentType<RemoteErrorProps>;
 };
+
+type RemoteTarget<Remote extends RemoteName, Module extends RemoteModule<Remote>> = {
+	remote: Remote;
+	module: Module;
+	props?: RemoteProps<Remote, Module>;
+};
+
+type RequiredPropsOption<Props extends object> = Record<never, never> extends Props ? unknown : { props: Props };
+
+export type RemoteAppViewProps<
+	Remote extends RemoteName = RemoteName,
+	Module extends RemoteModule<Remote> = RemoteModule<Remote>,
+> = RemoteViewOptions & RemoteTarget<Remote, Module> & RequiredPropsOption<RemoteProps<Remote, Module>>;
+
+export type RemoteAppViewComponent = <Remote extends RemoteName, Module extends RemoteModule<Remote>>(
+	props: RemoteAppViewProps<Remote, Module>,
+) => ReactElement;

@@ -3,7 +3,6 @@ import {
 	type Breadcrumb,
 	type Currency,
 	type Platform,
-	type PlatformProps,
 	type Session,
 	type SessionController,
 } from '@demo/platform';
@@ -18,7 +17,7 @@ export type Shell = {
 	session: Session;
 	currency: Store<Currency>;
 	breadcrumbs: ReadableStore<BreadcrumbTrail>;
-	remoteProps: PlatformProps;
+	platform: Platform;
 };
 
 export const createShell = (controller: SessionController, navigator: Navigator): Shell => {
@@ -33,5 +32,5 @@ export const createShell = (controller: SessionController, navigator: Navigator)
 		},
 	};
 
-	return { controller, session, currency, breadcrumbs, remoteProps: { platform } };
+	return { controller, session, currency, breadcrumbs, platform };
 };

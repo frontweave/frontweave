@@ -1,13 +1,13 @@
 import { useParams } from 'react-router';
+import { usePlatform } from 'mfe-flow/react';
 import MemberEdit from './MemberEdit';
 import NotFound from './NotFound';
 import styles from './TeamApp.module.css';
 import { isMemberId } from './member';
-import { useTeam } from './TeamContext';
 
 const MemberEditRoute = () => {
 	const { id = '' } = useParams();
-	const { platform } = useTeam();
+	const platform = usePlatform();
 
 	if (!isMemberId(id)) {
 		return <NotFound />;

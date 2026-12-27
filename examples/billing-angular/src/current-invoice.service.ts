@@ -1,11 +1,11 @@
-import { computed, inject, Injectable, resource, signal } from '@angular/core';
+import { computed, Injectable, resource, signal } from '@angular/core';
 import { fetchCart } from '@demo/platform';
-import { PlatformService } from './platform.service';
+import { injectPlatform } from 'mfe-flow/angular';
 import { isInvoiceId } from './invoice-id';
 
 @Injectable()
 export class CurrentInvoiceService {
-	private readonly platform = inject(PlatformService).current();
+	private readonly platform = injectPlatform();
 	private readonly requestedId = signal('');
 	private readonly cartResource = resource({
 		params: () => {

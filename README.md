@@ -61,7 +61,7 @@ const navigator = createBrowserNavigator();
 interceptLinks(navigator, document);
 
 <NavigatorRouter navigator={navigator}>
-	<RemoteAppView remotes={remotes} remote="orders" module="App" navigator={navigator} basePath="/orders" props={{ platform }} />
+	<RemoteAppView remotes={remotes} remote="orders" module="App" navigator={navigator} basePath="/orders" platform={platform} />
 </NavigatorRouter>
 ```
 
@@ -81,11 +81,35 @@ Un composant React partagé par un package lié du workspace doit être dans `sh
 `examples/platform` montre le contrat d'une entreprise. Il ne dépend d'aucun framework.
 
 - Le shell crée la session, fait le login et le refresh, et garde le token d'accès en mémoire.
-- Chaque remote reçoit `platform` en prop : `session.state`, `session.hasAccess(droit)`, `session.request(chemin)`, `currency`, `setBreadcrumbs`.
+- Chaque remote lit `platform` avec `usePlatform()` (`injectPlatform()` en Angular) : `session.state`, `session.hasAccess(droit)`, `session.request(chemin)`, `currency`, `setBreadcrumbs`.
 - Un état partagé est un `createStore` (`mfe-flow/store`). Il se lit avec `useStore` (React, Vue), `createStoreValue` (Svelte) ou `injectStore` (Angular).
 - `key={user.id}` sur `RemoteAppView` démonte le remote quand l'utilisateur change.
 
-Règles :
+Les types se déclarent une seule fois, dans le package de l'entreprise :
+
+```ts
+declare module 'mfe-flow' {
+	interface Register {
+		platform: Platform;
+		remotes: { orders: { App: { highlightId?: number } } };
+	}
+}
+```
+
+`usePlatform()` est alors typé dans chaque remote. Oublier `platform`, se tromper de remote ou de prop devient une erreur TypeScript dans le shell. Cela ne vérifie pas la version du remote réellement déployée.
+
+`platform` doit rester le même objet : un nouvel objet remonte le remote. Ce qui change passe par un store.
+
+### Utiliser Redux, Pinia, NgRx ou Zustand
+
+Un remote utilise la bibliothèque de son choix, sans configuration dans `mfe-flow`. `examples/team-react` le montre avec Redux Toolkit.
+
+- Créer le store dans le composant racine (`useState(() => createTeamStore(platform))`), pas au niveau du module. Sinon il garde les données de l'utilisateur précédent.
+- Appeler l'API avec `platform.session.request`, passé en `extraArgument`.
+- Ne pas recopier la session dans le store.
+- Ne pas partager un même store Redux entre remotes. Exposer une petite valeur dans `platform`.
+
+### Règles
 
 - Partager l'identité, les droits et l'état d'écran commun. Chaque remote charge ses propres données métier.
 - `hasAccess` sert à l'affichage. L'API doit vérifier les droits.

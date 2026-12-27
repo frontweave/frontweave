@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { fetchMember } from '@demo/platform';
+import { usePlatform } from 'mfe-flow/vue';
 import LoadStatus from './LoadStatus.vue';
-import { useOrderCart, usePlatform } from './context';
+import { useOrderCart } from './context';
 import { useLoader } from './useLoader';
 
 const platform = usePlatform();

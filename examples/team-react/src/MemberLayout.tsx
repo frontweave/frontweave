@@ -1,26 +1,20 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
-import { fetchMember, type Member } from '@demo/platform';
+import { usePlatform } from 'mfe-flow/react';
 import ResourceBoundary from './ResourceBoundary';
 import styles from './TeamApp.module.css';
 import { memberName, readSavedMember } from './member';
-import { useTeam } from './TeamContext';
-import { useResource } from './useResource';
+import { useMemberQuery } from './teamApi';
 
 type MemberLayoutProps = { id: string };
 
 const MemberLayout = ({ id }: MemberLayoutProps) => {
-	const { platform } = useTeam();
+	const platform = usePlatform();
 	const { state } = useLocation();
 	const [savedMember] = useState(() => readSavedMember(state));
-	const load = useCallback(
-		(signal: AbortSignal): Promise<Member> =>
-			savedMember !== undefined && String(savedMember.id) === id
-				? Promise.resolve(savedMember)
-				: fetchMember(platform.session, id, signal),
-		[platform.session, id, savedMember],
-	);
-	const resource = useResource(id, load);
+	const isSavedMemberShown = savedMember !== undefined && String(savedMember.id) === id;
+	const query = useMemberQuery(id, { skip: isSavedMemberShown });
+	const resource = isSavedMemberShown ? { ...query, currentData: savedMember } : query;
 	const canEdit = platform.session.hasAccess('team.write');
 
 	return (

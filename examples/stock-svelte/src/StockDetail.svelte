@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { fetchProduct, formatPrice, type Breadcrumb, type PlatformProps, type Product } from '@demo/platform';
-	import type { Navigator } from 'mfe-flow/router';
-	import { createStoreValue } from 'mfe-flow/svelte';
+	import { fetchProduct, formatPrice, type Breadcrumb, type Product } from '@demo/platform';
+	import { createStoreValue, useNavigator, usePlatform } from 'mfe-flow/svelte';
 	import ResourceStatus from './ResourceStatus.svelte';
 	import StockReviews from './StockReviews.svelte';
 	import StockTitle from './StockTitle.svelte';
 	import { createResource } from './createResource.svelte';
 	import { categoryPath, type ProductTab } from './route';
 
-	let { navigator, platform, id, tab }: { navigator: Navigator; id: string; tab: ProductTab } & PlatformProps =
-		$props();
+	let { id, tab }: { id: string; tab: ProductTab } = $props();
 
+	const navigator = useNavigator();
+	const platform = usePlatform();
 	const product = createResource(
 		() => id,
 		(productId, signal) => fetchProduct(platform.session, productId, signal),

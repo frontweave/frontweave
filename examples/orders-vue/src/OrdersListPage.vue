@@ -2,8 +2,8 @@
 import { computed } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { fetchCarts } from '@demo/platform';
+import { usePlatform } from 'mfe-flow/vue';
 import LoadStatus from './LoadStatus.vue';
-import { usePlatform } from './context';
 import { toPageNumber } from './routeParams';
 import { useLoader } from './useLoader';
 import { usePrice } from './usePrice';

@@ -1,12 +1,12 @@
 import { inject } from '@angular/core';
 import { RedirectCommand, Router, type CanActivateFn } from '@angular/router';
-import { PlatformService } from './platform.service';
+import { injectPlatform } from 'mfe-flow/angular';
 
 export const billingForbiddenPath = 'acces-refuse';
 
-export const billingAccessGuard: CanActivateFn = async () => {
+export const billingAccessGuard: CanActivateFn = () => {
+	const platform = injectPlatform();
 	const router = inject(Router);
-	const platform = await inject(PlatformService).whenReady();
 	if (platform.session.hasAccess('billing.read')) {
 		return true;
 	}

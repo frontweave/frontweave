@@ -1,8 +1,10 @@
 <script lang="ts">
 	import type { Product } from '@demo/platform';
-	import type { Navigator } from 'mfe-flow/router';
+	import { useNavigator } from 'mfe-flow/svelte';
 
-	let { navigator, products }: { navigator: Navigator; products: readonly Product[] } = $props();
+	let { products }: { products: readonly Product[] } = $props();
+
+	const navigator = useNavigator();
 </script>
 
 <ul>

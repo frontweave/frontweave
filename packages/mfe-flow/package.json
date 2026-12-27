@@ -8,6 +8,10 @@
 		"client.d.ts"
 	],
 	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
 		"./runtime": {
 			"types": "./dist/runtime/index.d.ts",
 			"default": "./dist/runtime/index.js"
@@ -59,7 +63,8 @@
 	"scripts": {
 		"build": "tsc -p tsconfig.json",
 		"type-check": "tsc -p tsconfig.json --noEmit",
-		"test": "vitest run"
+		"test": "vitest run",
+		"test:types": "tsc -p test-types/tsconfig.json && tsc -p test-types-unregistered/tsconfig.json"
 	},
 	"dependencies": {
 		"@module-federation/runtime": "2.9.7",

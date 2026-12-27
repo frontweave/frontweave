@@ -6,7 +6,7 @@ import { createBrowserNavigator, interceptLinks } from 'mfe-flow/router';
 import { createStore } from 'mfe-flow/store';
 import { createSession } from './createSession';
 import { toSession } from './toSession';
-import type { Currency, Platform, PlatformProps, SessionController } from './types';
+import type { Currency, NoProps, Platform, SessionController } from './types';
 
 const DEMO_ACCOUNT = { username: 'emilys', password: 'emilyspass' };
 
@@ -33,7 +33,7 @@ const createStandalonePlatform = (session: SessionController): Platform => ({
 	},
 });
 
-export const mountStandalone = async (app: RemoteApp<PlatformProps>): Promise<void> => {
+export const mountStandalone = async (app: RemoteApp<NoProps>): Promise<void> => {
 	const container = document.getElementById('root');
 	if (container === null) {
 		throw new Error('Missing #root element');
@@ -47,11 +47,12 @@ export const mountStandalone = async (app: RemoteApp<PlatformProps>): Promise<vo
 	}
 	const navigator = createBrowserNavigator();
 	interceptLinks(navigator, document);
-	mountRemoteApp<PlatformProps>({
+	mountRemoteApp<NoProps>({
 		container,
 		load: () => Promise.resolve(app),
 		navigator,
-		props: { platform: createStandalonePlatform(session) },
+		platform: createStandalonePlatform(session),
+		props: {},
 		onReady: () => undefined,
 		onError: (error) => {
 			showError(container, error);

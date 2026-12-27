@@ -1,13 +1,16 @@
 <script lang="ts">
-	import { searchProducts, type PlatformProps } from '@demo/platform';
-	import type { Navigator } from 'mfe-flow/router';
+	import { searchProducts } from '@demo/platform';
+	import { useNavigator, usePlatform } from 'mfe-flow/svelte';
 	import ResourceStatus from './ResourceStatus.svelte';
 	import StockList from './StockList.svelte';
 	import StockTitle from './StockTitle.svelte';
 	import { createResource } from './createResource.svelte';
 	import { PRODUCT_LIST_LIMIT } from './productList';
 
-	let { navigator, platform, query }: { navigator: Navigator; query: string } & PlatformProps = $props();
+	let { query }: { query: string } = $props();
+
+	const navigator = useNavigator();
+	const platform = usePlatform();
 
 	const products = createResource(
 		() => query,
@@ -32,7 +35,7 @@
 	<button type="submit">Rechercher</button>
 </form>
 {#if products.current.status === 'ready'}
-	<StockList {navigator} products={products.current.data} />
+	<StockList products={products.current.data} />
 {:else}
 	<ResourceStatus status={products.current.status} onRetry={products.retry} />
 {/if}

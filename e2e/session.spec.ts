@@ -320,3 +320,19 @@ test('the access token is never persisted and the refresh token is', async ({ pa
 	await expectNoAccessTokenStored(page, api);
 	expect(await storedRefreshToken(page)).toContain('refresh-');
 });
+
+test('another user makes the team remote request the members again', async ({ page, api, signIn }) => {
+	await signIn('admin', '/team');
+	await expect(appLink(page, team, 'Prénom1 Nom1')).toBeVisible();
+	await settle(page);
+	expect(api.count('/auth/users')).toBe(1);
+	await logoutButton(page).click();
+	await expectAnonymous(page);
+
+	await quickLogin(page, 'moderator');
+
+	await expectSessionUser(page, 'moderator');
+	await expect(appLink(page, team, 'Prénom1 Nom1')).toBeVisible();
+	await settle(page);
+	expect(api.count('/auth/users')).toBe(2);
+});

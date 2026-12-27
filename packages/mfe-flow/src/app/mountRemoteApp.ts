@@ -35,6 +35,7 @@ export const mountRemoteApp = <Props extends object>(options: MountRemoteAppOpti
 		const instance = await remoteApp.mount({
 			element,
 			navigator,
+			platform: options.platform,
 			props: mountProps,
 			onError: (error) => {
 				if (!closed) {

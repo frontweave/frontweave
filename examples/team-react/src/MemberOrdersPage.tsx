@@ -1,19 +1,16 @@
-import { useCallback, useEffect } from 'react';
+import { useEffect } from 'react';
 import { useOutletContext } from 'react-router';
-import { fetchUserCarts, type Member } from '@demo/platform';
+import type { Member } from '@demo/platform';
+import { useNavigator, usePlatform } from 'mfe-flow/react';
 import ResourceBoundary from './ResourceBoundary';
 import { memberBreadcrumbs } from './memberBreadcrumbs';
-import { useTeam } from './TeamContext';
-import { useResource } from './useResource';
+import { useMemberCartsQuery } from './teamApi';
 
 const MemberOrdersPage = () => {
 	const member = useOutletContext<Member>();
-	const { platform, navigator } = useTeam();
-	const load = useCallback(
-		(signal: AbortSignal) => fetchUserCarts(platform.session, member.id, signal),
-		[platform.session, member.id],
-	);
-	const resource = useResource(String(member.id), load);
+	const platform = usePlatform();
+	const navigator = useNavigator();
+	const carts = useMemberCartsQuery(member.id);
 
 	useEffect(
 		() => platform.setBreadcrumbs(memberBreadcrumbs(navigator, member, { label: 'Commandes' })),
@@ -21,7 +18,7 @@ const MemberOrdersPage = () => {
 	);
 
 	return (
-		<ResourceBoundary resource={resource}>
+		<ResourceBoundary resource={carts}>
 			{({ carts }) =>
 				carts.length === 0 ? (
 					<p>Aucune commande</p>

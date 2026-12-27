@@ -1,13 +1,13 @@
 import { Route, Routes } from 'react-router';
 import { RemoteAppView } from 'mfe-flow/react';
 import type { Navigator } from 'mfe-flow/router';
-import type { PlatformProps } from '@demo/platform';
+import type { Platform } from '@demo/platform';
 import HomePage from './HomePage';
 import { remoteEntries, remotes } from './remotes';
 
-type AppRoutesProps = { navigator: Navigator; props: PlatformProps; userId: number };
+type AppRoutesProps = { navigator: Navigator; platform: Platform; userId: number };
 
-const AppRoutes = ({ navigator, props, userId }: AppRoutesProps) => (
+const AppRoutes = ({ navigator, platform, userId }: AppRoutesProps) => (
 	<Routes>
 		<Route index element={<HomePage />} />
 		{remoteEntries.map(({ name }) => (
@@ -22,7 +22,7 @@ const AppRoutes = ({ navigator, props, userId }: AppRoutesProps) => (
 						module="App"
 						navigator={navigator}
 						basePath={`/${name}`}
-						props={props}
+						platform={platform}
 					/>
 				}
 			/>

@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
-import { updateMember, type Member, type MemberChanges } from '@demo/platform';
+import type { Member, MemberChanges } from '@demo/platform';
+import { useNavigator, usePlatform } from 'mfe-flow/react';
 import { memberName } from './member';
 import { memberBreadcrumbs } from './memberBreadcrumbs';
 import styles from './TeamApp.module.css';
-import { useTeam } from './TeamContext';
+import { useUpdateMemberMutation } from './teamApi';
 
 type MemberEditorProps = { member: Member };
 
@@ -15,7 +16,9 @@ const toChanges = (member: Member): MemberChanges => ({
 });
 
 const MemberEditor = ({ member }: MemberEditorProps) => {
-	const { platform, navigator } = useTeam();
+	const platform = usePlatform();
+	const navigator = useNavigator();
+	const [updateMember] = useUpdateMemberMutation();
 	const navigate = useNavigate();
 	const [values, setValues] = useState<MemberChanges>(() => toChanges(member));
 	const [sending, setSending] = useState(false);
@@ -43,7 +46,7 @@ const MemberEditor = ({ member }: MemberEditorProps) => {
 		event.preventDefault();
 		setSending(true);
 		setFailed(false);
-		void updateMember(platform.session, member.id, values).then(
+		void updateMember({ id: member.id, changes: values }).unwrap().then(
 			(saved) => {
 				if (openRef.current) {
 					void navigate(`/${member.id}`, { replace: true, state: { member: saved } });

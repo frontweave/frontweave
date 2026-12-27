@@ -22,7 +22,7 @@ const App = ({ shell, navigator }: AppProps) => {
 					<Header user={state.user} currency={shell.currency} onLogout={() => shell.controller.logout()} />
 					<MainNavigation session={shell.session} />
 					<Breadcrumbs trails={shell.breadcrumbs} />
-					<AppRoutes navigator={navigator} props={shell.remoteProps} userId={state.user.id} />
+					<AppRoutes navigator={navigator} platform={shell.platform} userId={state.user.id} />
 				</>
 			)}
 		</NavigatorRouter>

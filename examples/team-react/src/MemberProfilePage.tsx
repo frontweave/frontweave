@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
 import { useOutletContext } from 'react-router';
 import type { Member } from '@demo/platform';
+import { useNavigator, usePlatform } from 'mfe-flow/react';
 import { memberBreadcrumbs } from './memberBreadcrumbs';
-import { useTeam } from './TeamContext';
 
 const MemberProfilePage = () => {
 	const member = useOutletContext<Member>();
-	const { platform, navigator } = useTeam();
+	const platform = usePlatform();
+	const navigator = useNavigator();
 
 	useEffect(() => platform.setBreadcrumbs(memberBreadcrumbs(navigator, member)), [platform, navigator, member]);
 

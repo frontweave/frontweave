@@ -4,23 +4,26 @@ import type { RemoteAppMount } from '../app/types.js';
 import { DefaultRemoteError } from './DefaultRemoteError.js';
 import { loadRemoteApp } from './loadRemoteApp.js';
 import { shallowEqual } from './shallowEqual.js';
-import type { RemoteAppViewProps } from './types.js';
+import type { RemoteAppViewComponent, RemoteViewOptions } from './types.js';
+
+type UntypedRemoteViewProps = RemoteViewOptions & { remote: string; module: string; props?: object };
 
 type MountStatus = { kind: 'loading' } | { kind: 'ready' } | { kind: 'failed'; error: unknown };
 
 const LOADING: MountStatus = { kind: 'loading' };
 const NO_PROPS: object = {};
 
-export const RemoteAppView = ({
+const UntypedRemoteView = ({
 	remotes,
 	remote,
 	module,
 	navigator,
+	platform,
 	basePath,
 	props = NO_PROPS,
 	loading = null,
 	error: ErrorView = DefaultRemoteError,
-}: RemoteAppViewProps) => {
+}: UntypedRemoteViewProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const mountRef = useRef<RemoteAppMount<object> | undefined>(undefined);
 	const propsRef = useRef<object>(props);
@@ -37,6 +40,7 @@ export const RemoteAppView = ({
 			container,
 			load: () => loadRemoteApp(remotes, remote, module),
 			navigator: navigator.scope(basePath),
+			platform,
 			props: propsRef.current,
 			onReady: () => setStatus({ kind: 'ready' }),
 			onError: (error) => setStatus({ kind: 'failed', error }),
@@ -46,7 +50,7 @@ export const RemoteAppView = ({
 			mountRef.current = undefined;
 			mount.unmount();
 		};
-	}, [remotes, remote, module, navigator, basePath, attempt]);
+	}, [remotes, remote, module, navigator, platform, basePath, attempt]);
 
 	useEffect(() => {
 		if (shallowEqual(propsRef.current, props)) {
@@ -68,3 +72,5 @@ export const RemoteAppView = ({
 		</>
 	);
 };
+
+export const RemoteAppView: RemoteAppViewComponent = UntypedRemoteView;

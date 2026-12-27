@@ -40,4 +40,18 @@ export type Platform = {
 	setBreadcrumbs(items: readonly Breadcrumb[]): void;
 };
 
-export type PlatformProps = { platform: Platform };
+export type NoProps = Record<string, never>;
+
+type DemoRemotes = {
+	orders: { App: NoProps };
+	stock: { App: NoProps };
+	billing: { App: NoProps };
+	team: { App: NoProps };
+};
+
+declare module 'mfe-flow' {
+	interface Register {
+		platform: Platform;
+		remotes: DemoRemotes;
+	}
+}

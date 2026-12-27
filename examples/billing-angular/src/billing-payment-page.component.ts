@@ -1,8 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { formatPrice } from '@demo/platform';
-import { injectStore } from 'mfe-flow/angular';
+import { injectPlatform, injectStore } from 'mfe-flow/angular';
 import { CurrentInvoiceService } from './current-invoice.service';
-import { PlatformService } from './platform.service';
 
 @Component({
 	selector: 'app-billing-payment-page',
@@ -19,7 +18,7 @@ import { PlatformService } from './platform.service';
 })
 export class BillingPaymentPageComponent {
 	protected readonly invoice = inject(CurrentInvoiceService);
-	private readonly platform = inject(PlatformService).current();
+	private readonly platform = injectPlatform();
 	protected readonly currency = injectStore(this.platform.currency);
 	protected readonly formatPrice = formatPrice;
 }

@@ -1,28 +1,27 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
+import { Provider } from 'react-redux';
 import { Route, Routes } from 'react-router';
-import type { PlatformProps } from '@demo/platform';
-import { useStore } from 'mfe-flow/react';
+import { useNavigator, usePlatform, useStore } from 'mfe-flow/react';
 import { NavigatorRouter } from 'mfe-flow/react-router';
-import type { Navigator } from 'mfe-flow/router';
+import { createTeamStore } from './createTeamStore';
 import MemberEditRoute from './MemberEditRoute';
 import MemberOrdersPage from './MemberOrdersPage';
 import MemberProfilePage from './MemberProfilePage';
 import NotFound from './NotFound';
 import TeamDetailPage from './TeamDetailPage';
-import { TeamContext } from './TeamContext';
 import TeamListPage from './TeamListPage';
 import styles from './TeamApp.module.css';
 
-type TeamAppProps = PlatformProps & { navigator: Navigator };
-
-const TeamApp = ({ platform, navigator }: TeamAppProps) => {
+const TeamApp = () => {
+	const platform = usePlatform();
+	const navigator = useNavigator();
+	const [store] = useState(() => createTeamStore(platform));
 	const [count, setCount] = useState(0);
 	const sessionState = useStore(platform.session.state);
-	const teamContext = useMemo(() => ({ platform, navigator }), [platform, navigator]);
 	const firstName = sessionState.status === 'authenticated' ? sessionState.user.firstName : '';
 
 	return (
-		<TeamContext value={teamContext}>
+		<Provider store={store}>
 			<NavigatorRouter navigator={navigator}>
 				<section className={`ui-card ${styles.app}`} data-testid="team-app">
 					<p>Framework : React</p>
@@ -41,7 +40,7 @@ const TeamApp = ({ platform, navigator }: TeamAppProps) => {
 					</Routes>
 				</section>
 			</NavigatorRouter>
-		</TeamContext>
+		</Provider>
 	);
 };
 

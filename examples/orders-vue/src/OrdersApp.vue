@@ -1,15 +1,10 @@
 <script setup lang="ts">
-import { computed, provide, ref } from 'vue';
+import { computed, ref } from 'vue';
 import { RouterView } from 'vue-router';
-import type { Platform } from '@demo/platform';
-import { useStore } from 'mfe-flow/vue';
-import { platformKey } from './context';
+import { usePlatform, useStore } from 'mfe-flow/vue';
 
-const props = defineProps<{ platform: Platform }>();
-
-provide(platformKey, props.platform);
-
-const sessionState = useStore(props.platform.session.state);
+const platform = usePlatform();
+const sessionState = useStore(platform.session.state);
 const firstName = computed(() =>
 	sessionState.value.status === 'authenticated' ? sessionState.value.user.firstName : '',
 );

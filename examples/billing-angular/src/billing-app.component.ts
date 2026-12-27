@@ -1,7 +1,6 @@
-import { Component, inject, input, signal, type OnInit } from '@angular/core';
+import { Component, computed, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import type { Platform } from '@demo/platform';
-import { PlatformService } from './platform.service';
+import { injectPlatform, injectStore } from 'mfe-flow/angular';
 
 @Component({
 	selector: 'app-billing',
@@ -24,18 +23,13 @@ import { PlatformService } from './platform.service';
 		`,
 	],
 })
-export class BillingAppComponent implements OnInit {
-	readonly platform = input.required<Platform>();
-	private readonly platforms = inject(PlatformService);
-	protected readonly firstName = signal('');
+export class BillingAppComponent {
+	private readonly sessionState = injectStore(injectPlatform().session.state);
+	protected readonly firstName = computed(() => {
+		const state = this.sessionState();
+		return state.status === 'authenticated' ? state.user.firstName : '';
+	});
 	protected readonly count = signal(0);
-
-	ngOnInit(): void {
-		const platform = this.platform();
-		this.platforms.provide(platform);
-		const state = platform.session.state.get();
-		this.firstName.set(state.status === 'authenticated' ? state.user.firstName : '');
-	}
 
 	protected increment(): void {
 		this.count.update((value) => value + 1);
