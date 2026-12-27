@@ -37,6 +37,9 @@ importers:
       '@angular/router':
         specifier: 22.3.4
         version: 22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(@angular/platform-browser@22.3.4(@angular/common@22.3.4(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.4(@angular/compiler@22.3.4)(rxjs@7.8.2)))(rxjs@7.8.2)
+      '@demo/platform':
+        specifier: workspace:*
+        version: link:../platform
       mfe-flow:
         specifier: workspace:*
         version: link:../../packages/mfe-flow
@@ -161,6 +164,9 @@ importers:
 
   examples/orders-vue:
     dependencies:
+      '@demo/platform':
+        specifier: workspace:*
+        version: link:../platform
       mfe-flow:
         specifier: workspace:*
         version: link:../../packages/mfe-flow
@@ -184,6 +190,22 @@ importers:
         specifier: 3.4.5
         version: 3.4.5(typescript@6.0.3)
 
+  examples/platform:
+    dependencies:
+      mfe-flow:
+        specifier: workspace:*
+        version: link:../../packages/mfe-flow
+    devDependencies:
+      jsdom:
+        specifier: 31.3.0
+        version: 31.3.0
+      typescript:
+        specifier: 7.1.2
+        version: 7.1.2
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@22.20.8)(jsdom@31.3.0)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(sass-embedded@1.108.2)(sass@1.108.2))
+
   examples/session:
     devDependencies:
       '@types/react':
@@ -195,6 +217,9 @@ importers:
 
   examples/shell:
     dependencies:
+      '@demo/platform':
+        specifier: workspace:*
+        version: link:../platform
       mfe-flow:
         specifier: workspace:*
         version: link:../../packages/mfe-flow
@@ -229,6 +254,9 @@ importers:
 
   examples/stock-svelte:
     dependencies:
+      '@demo/platform':
+        specifier: workspace:*
+        version: link:../platform
       mfe-flow:
         specifier: workspace:*
         version: link:../../packages/mfe-flow
@@ -251,6 +279,9 @@ importers:
 
   examples/team-react:
     dependencies:
+      '@demo/platform':
+        specifier: workspace:*
+        version: link:../platform
       mfe-flow:
         specifier: workspace:*
         version: link:../../packages/mfe-flow

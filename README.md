@@ -61,7 +61,7 @@ const navigator = createBrowserNavigator();
 interceptLinks(navigator, document);
 
 <NavigatorRouter navigator={navigator}>
-	<RemoteAppView remotes={remotes} remote="orders" module="App" navigator={navigator} basePath="/orders" props={{ userName }} />
+	<RemoteAppView remotes={remotes} remote="orders" module="App" navigator={navigator} basePath="/orders" props={{ platform }} />
 </NavigatorRouter>
 ```
 
@@ -75,6 +75,31 @@ interceptLinks(navigator, document);
 Un lien `<a href="/billing/2">` passe d'un framework à l'autre sans recharger la page.
 
 Un composant React partagé par un package lié du workspace doit être dans `shared`, ou exclu de `@vitejs/plugin-react`. Sinon React Refresh confond la copie du shell et celle du remote.
+
+## Partager la session et l'état
+
+`examples/platform` montre le contrat d'une entreprise. Il ne dépend d'aucun framework.
+
+- Le shell crée la session, fait le login et le refresh, et garde le token d'accès en mémoire.
+- Chaque remote reçoit `platform` en prop : `session.state`, `session.hasAccess(droit)`, `session.request(chemin)`, `currency`, `setBreadcrumbs`.
+- Un état partagé est un `createStore` (`mfe-flow/store`). Il se lit avec `useStore` (React, Vue), `createStoreValue` (Svelte) ou `injectStore` (Angular).
+- `key={user.id}` sur `RemoteAppView` démonte le remote quand l'utilisateur change.
+
+Règles :
+
+- Partager l'identité, les droits et l'état d'écran commun. Chaque remote charge ses propres données métier.
+- `hasAccess` sert à l'affichage. L'API doit vérifier les droits.
+- Un remote s'exécute dans la même page que le shell : cacher le token évite les erreurs, pas un remote malveillant.
+- La démo garde le refresh token dans `localStorage`. En production, préférer un cookie `HttpOnly`.
+- Ne pas tester une erreur avec `instanceof` entre shell et remote : chacun a sa copie de la classe. Tester un champ, comme `isNotFound`.
+
+## Partager les styles
+
+- `tokens.css` : variables CSS (couleurs, espacements, thème sombre), chargées une fois par le shell.
+- `ui.css` : classes communes facultatives, dans `@layer mfe-ui`. Le style scopé d'un remote gagne toujours.
+- Le reste est scopé par chaque framework. Pas de sélecteur de balise global (`nav`, `label`), ni dans le shell ni dans un remote : il s'appliquerait partout.
+- Un remote lancé seul charge ces deux fichiers avec `mountStandalone`.
+- Angular avec Analog : garder `externalizeStyles: false`, sinon les styles sont demandés au serveur du shell en développement.
 
 ## Tests
 

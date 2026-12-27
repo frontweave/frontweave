@@ -1,0 +1,29 @@
+import type { Breadcrumb } from '@demo/platform';
+import { useStore } from 'mfe-flow/react';
+import type { ReadableStore } from 'mfe-flow/store';
+import { Link, useLocation } from 'react-router';
+import type { BreadcrumbTrail } from './createShell';
+import { firstSegment } from './firstSegment';
+
+type BreadcrumbsProps = { trails: ReadableStore<BreadcrumbTrail> };
+
+const visibleItems = (trail: BreadcrumbTrail, pathname: string): readonly Breadcrumb[] =>
+	trail.segment === firstSegment(pathname) ? trail.items : [];
+
+const Breadcrumbs = ({ trails }: BreadcrumbsProps) => {
+	const { pathname } = useLocation();
+	const trail = useStore(trails);
+	const items = visibleItems(trail, pathname);
+
+	return (
+		<nav aria-label="Fil d'Ariane">
+			<ol className="ui-actions">
+				{items.map(({ label, href }, index) => (
+					<li key={index}>{href === undefined ? label : <Link to={href}>{label}</Link>}</li>
+				))}
+			</ol>
+		</nav>
+	);
+};
+
+export default Breadcrumbs;

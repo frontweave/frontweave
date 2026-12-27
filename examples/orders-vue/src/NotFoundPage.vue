@@ -1,3 +1,9 @@
 <template>
-	<h2>Introuvable</h2>
+	<h2 class="title">Introuvable</h2>
 </template>
+
+<style scoped>
+.title {
+	color: rgb(29, 78, 216);
+}
+</style>

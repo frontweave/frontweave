@@ -1,14 +1,16 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, inject, input, signal, type OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import type { Platform } from '@demo/platform';
+import { PlatformService } from './platform.service';
 
 @Component({
 	selector: 'app-billing',
 	imports: [RouterOutlet],
 	template: `
-		<section data-testid="billing-app">
+		<section class="ui-card" data-testid="billing-app">
 			<p>Framework : Angular</p>
-			<p data-testid="billing-user">{{ userName() }}</p>
-			<button type="button" (click)="increment()">Compteur : {{ count() }}</button>
+			<p data-testid="billing-user">{{ firstName() }}</p>
+			<button type="button" class="ui-button" (click)="increment()">Compteur : {{ count() }}</button>
 			<router-outlet />
 		</section>
 	`,
@@ -22,9 +24,18 @@ import { RouterOutlet } from '@angular/router';
 		`,
 	],
 })
-export class BillingAppComponent {
-	readonly userName = input('');
+export class BillingAppComponent implements OnInit {
+	readonly platform = input.required<Platform>();
+	private readonly platforms = inject(PlatformService);
+	protected readonly firstName = signal('');
 	protected readonly count = signal(0);
+
+	ngOnInit(): void {
+		const platform = this.platform();
+		this.platforms.provide(platform);
+		const state = platform.session.state.get();
+		this.firstName.set(state.status === 'authenticated' ? state.user.firstName : '');
+	}
 
 	protected increment(): void {
 		this.count.update((value) => value + 1);

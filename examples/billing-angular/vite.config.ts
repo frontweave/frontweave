@@ -11,7 +11,7 @@ export default defineConfig({
 			},
 			shared: [],
 		}),
-		angular(),
+		angular({ externalizeStyles: false }),
 	],
 	resolve: {
 		dedupe: ['@angular/common', '@angular/compiler', '@angular/core', '@angular/platform-browser', '@angular/router', 'rxjs', 'tslib'],

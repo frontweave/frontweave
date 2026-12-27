@@ -52,7 +52,8 @@ describe('mountRemoteApp mounting', () => {
 		await vi.waitFor(() => expect(onReady).toHaveBeenCalledTimes(1));
 
 		expect(contexts[0]?.element.parentElement).toBe(container);
-		expect(contexts[0]?.navigator).toBe(navigator);
+		contexts[0]?.navigator.push('/moved');
+		expect(navigator.path).toBe('/moved');
 		expect(contexts[0]?.props).toEqual({ name: 'first' });
 		expect(onError).not.toHaveBeenCalled();
 	});
@@ -177,6 +178,25 @@ describe('mountRemoteApp lifecycle races', () => {
 		await settle();
 
 		expect(unmount).toHaveBeenCalledTimes(1);
+	});
+
+	it('makes the navigator of an unmounted app inert, scopes included', async () => {
+		const { app, contexts } = fakeApp();
+		const { handle, onReady } = start(async () => app);
+		await vi.waitFor(() => expect(onReady).toHaveBeenCalledTimes(1));
+		const remoteNavigator = contexts[0]?.navigator;
+		const scoped = remoteNavigator?.scope('/inside');
+		const listener = vi.fn();
+		remoteNavigator?.subscribe(listener);
+
+		handle.unmount();
+		navigator.push('/elsewhere');
+		remoteNavigator?.push('/late');
+		remoteNavigator?.replace('/late');
+		scoped?.push('/late');
+
+		expect(navigator.path).toBe('/elsewhere');
+		expect(listener).not.toHaveBeenCalled();
 	});
 
 	it('ignores updates after unmount', async () => {

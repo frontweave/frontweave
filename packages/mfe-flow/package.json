@@ -20,6 +20,10 @@
 			"types": "./dist/router/index.d.ts",
 			"default": "./dist/router/index.js"
 		},
+		"./store": {
+			"types": "./dist/store/index.d.ts",
+			"default": "./dist/store/index.js"
+		},
 		"./app": {
 			"types": "./dist/app/index.d.ts",
 			"default": "./dist/app/index.js"

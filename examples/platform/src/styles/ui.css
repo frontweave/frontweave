@@ -1,0 +1,97 @@
+@layer mfe-ui {
+	body {
+		margin: var(--mfe-space-4);
+		font-family: var(--mfe-font);
+		background: var(--mfe-color-background);
+		color: var(--mfe-color-text);
+	}
+
+	.ui-button {
+		padding: var(--mfe-space-2) var(--mfe-space-3);
+		border: 1px solid var(--mfe-color-primary);
+		border-radius: var(--mfe-radius);
+		background: var(--mfe-color-primary);
+		color: var(--mfe-color-primary-text);
+		font: inherit;
+		cursor: pointer;
+	}
+
+	.ui-button:disabled {
+		opacity: 0.6;
+		cursor: not-allowed;
+	}
+
+	.ui-card {
+		padding: var(--mfe-space-3);
+		border: 1px solid var(--mfe-color-border);
+		border-radius: var(--mfe-radius);
+		background: var(--mfe-color-surface);
+	}
+
+	.ui-table {
+		width: 100%;
+		border-collapse: collapse;
+		background: var(--mfe-color-surface);
+	}
+
+	.ui-table :is(th, td) {
+		padding: var(--mfe-space-2) var(--mfe-space-3);
+		border-bottom: 1px solid var(--mfe-color-border);
+		text-align: left;
+	}
+
+	.ui-input {
+		padding: var(--mfe-space-2);
+		border: 1px solid var(--mfe-color-border);
+		border-radius: var(--mfe-radius);
+		background: var(--mfe-color-surface);
+		color: var(--mfe-color-text);
+		font: inherit;
+	}
+
+	.ui-tabs {
+		display: flex;
+		gap: var(--mfe-space-3);
+		margin: var(--mfe-space-3) 0;
+		border-bottom: 1px solid var(--mfe-color-border);
+	}
+
+	.ui-tabs a {
+		padding: var(--mfe-space-2) var(--mfe-space-1);
+		border-bottom: 2px solid transparent;
+		color: var(--mfe-color-muted);
+		text-decoration: none;
+	}
+
+	.ui-tabs a[aria-current='page'] {
+		border-bottom-color: var(--mfe-color-primary);
+		color: var(--mfe-color-primary);
+		font-weight: 600;
+	}
+
+	.ui-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--mfe-space-3);
+		margin: var(--mfe-space-3) 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.ui-badge {
+		display: inline-block;
+		padding: var(--mfe-space-1) var(--mfe-space-2);
+		border: 1px solid var(--mfe-color-border);
+		border-radius: var(--mfe-radius);
+		color: var(--mfe-color-muted);
+		font-size: 0.875em;
+	}
+
+	.ui-alert {
+		padding: var(--mfe-space-3);
+		border: 1px solid var(--mfe-color-danger);
+		border-radius: var(--mfe-radius);
+		color: var(--mfe-color-danger);
+	}
+}

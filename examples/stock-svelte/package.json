@@ -10,6 +10,7 @@
 		"type-check": "svelte-check --tsconfig ./tsconfig.json"
 	},
 	"dependencies": {
+		"@demo/platform": "workspace:*",
 		"mfe-flow": "workspace:*",
 		"svelte": "5.63.0"
 	},

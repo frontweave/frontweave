@@ -1,17 +1,26 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, provide, ref } from 'vue';
 import { RouterView } from 'vue-router';
+import type { Platform } from '@demo/platform';
+import { useStore } from 'mfe-flow/vue';
+import { platformKey } from './context';
 
-defineProps<{ userName: string }>();
+const props = defineProps<{ platform: Platform }>();
 
+provide(platformKey, props.platform);
+
+const sessionState = useStore(props.platform.session.state);
+const firstName = computed(() =>
+	sessionState.value.status === 'authenticated' ? sessionState.value.user.firstName : '',
+);
 const count = ref(0);
 </script>
 
 <template>
-	<section data-testid="orders-app">
+	<section class="ui-card" data-testid="orders-app">
 		<p>Framework : Vue</p>
-		<p data-testid="orders-user">{{ userName }}</p>
-		<button type="button" @click="count += 1">Compteur : {{ count }}</button>
+		<p data-testid="orders-user">{{ firstName }}</p>
+		<button type="button" class="ui-button" @click="count += 1">Compteur : {{ count }}</button>
 		<RouterView />
 	</section>
 </template>

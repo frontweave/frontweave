@@ -1,14 +1,17 @@
+import { createRevocableNavigator } from '../router/createRevocableNavigator.js';
 import type { MountedApp, MountRemoteAppOptions, RemoteAppMount } from './types.js';
 
 export const mountRemoteApp = <Props extends object>(options: MountRemoteAppOptions<Props>): RemoteAppMount<Props> => {
 	const element = document.createElement('div');
 	options.container.append(element);
+	const { navigator, revoke } = createRevocableNavigator(options.navigator);
 	let latestProps = options.props;
 	let mounted: MountedApp<Props> | undefined;
 	let closed = false;
 
 	const close = (): void => {
 		closed = true;
+		revoke();
 		element.remove();
 		const app = mounted;
 		mounted = undefined;
@@ -31,7 +34,7 @@ export const mountRemoteApp = <Props extends object>(options: MountRemoteAppOpti
 		const mountProps = latestProps;
 		const instance = await remoteApp.mount({
 			element,
-			navigator: options.navigator,
+			navigator,
 			props: mountProps,
 			onError: (error) => {
 				if (!closed) {

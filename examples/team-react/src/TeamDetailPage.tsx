@@ -1,19 +1,12 @@
-import { Link, useParams, useSearchParams } from 'react-router';
+import { useParams } from 'react-router';
+import MemberLayout from './MemberLayout';
+import NotFound from './NotFound';
+import { isMemberId } from './member';
 
 const TeamDetailPage = () => {
 	const { id = '' } = useParams();
-	const [searchParams] = useSearchParams();
-	const tab = searchParams.get('tab') ?? 'aucun';
 
-	return (
-		<>
-			<h2>{`Équipe ${id}`}</h2>
-			<p data-testid="team-tab">{tab}</p>
-			<Link to={`/${id}?tab=historique`}>Historique</Link>
-			<Link to="/">Retour à la liste</Link>
-			<a href={`/orders/${id}`}>Voir dans le remote suivant</a>
-		</>
-	);
+	return isMemberId(id) ? <MemberLayout id={id} /> : <NotFound />;
 };
 
 export default TeamDetailPage;

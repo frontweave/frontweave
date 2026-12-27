@@ -1,0 +1,37 @@
+import {
+	toSession,
+	type Breadcrumb,
+	type Currency,
+	type Platform,
+	type PlatformProps,
+	type Session,
+	type SessionController,
+} from '@demo/platform';
+import type { Navigator } from 'mfe-flow/router';
+import { createStore, type ReadableStore, type Store } from 'mfe-flow/store';
+import { firstSegment } from './firstSegment';
+
+export type BreadcrumbTrail = { segment: string; items: readonly Breadcrumb[] };
+
+export type Shell = {
+	controller: SessionController;
+	session: Session;
+	currency: Store<Currency>;
+	breadcrumbs: ReadableStore<BreadcrumbTrail>;
+	remoteProps: PlatformProps;
+};
+
+export const createShell = (controller: SessionController, navigator: Navigator): Shell => {
+	const session = toSession(controller);
+	const currency = createStore<Currency>('EUR');
+	const breadcrumbs = createStore<BreadcrumbTrail>({ segment: '', items: [] });
+	const platform: Platform = {
+		session,
+		currency,
+		setBreadcrumbs: (items) => {
+			breadcrumbs.set({ segment: firstSegment(navigator.path), items });
+		},
+	};
+
+	return { controller, session, currency, breadcrumbs, remoteProps: { platform } };
+};

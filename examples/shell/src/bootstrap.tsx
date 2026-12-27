@@ -1,8 +1,11 @@
+import '@demo/platform/tokens.css';
+import '@demo/platform/ui.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { createSession } from '@demo/platform';
 import { createBrowserNavigator, interceptLinks } from 'mfe-flow/router';
 import App from './App';
-import './styles.css';
+import { createShell } from './createShell';
 
 const container = document.getElementById('root');
 if (container === null) {
@@ -12,8 +15,15 @@ if (container === null) {
 const browserNavigator = createBrowserNavigator();
 interceptLinks(browserNavigator, document);
 
+const controller = createSession();
+const shell = createShell(controller, browserNavigator);
+
+controller.restore().catch((failure: unknown) => {
+	console.error(failure);
+});
+
 createRoot(container).render(
 	<StrictMode>
-		<App navigator={browserNavigator} />
+		<App shell={shell} navigator={browserNavigator} />
 	</StrictMode>,
 );
