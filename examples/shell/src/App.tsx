@@ -1,6 +1,7 @@
 import { useStore } from 'mfe-flow/react';
 import { NavigatorRouter } from 'mfe-flow/react-router';
 import type { Navigator } from 'mfe-flow/router';
+import { Toaster } from '@/components/ui/sonner';
 import AppRoutes from './AppRoutes';
 import Breadcrumbs from './Breadcrumbs';
 import Header from './Header';
@@ -15,21 +16,24 @@ const App = ({ shell, navigator }: AppProps) => {
 
 	return (
 		<NavigatorRouter navigator={navigator}>
-			{state.status === 'loading' && <p>Chargement de la session</p>}
-			{state.status === 'anonymous' && <LoginPage controller={shell.controller} />}
-			{state.status === 'authenticated' && (
-				<>
-					<Header user={state.user} currency={shell.currency} onLogout={() => shell.controller.logout()} />
-					<MainNavigation session={shell.session} />
-					<Breadcrumbs trails={shell.breadcrumbs} />
-					<AppRoutes
-						navigator={navigator}
-						platform={shell.platform}
-						widgetPlatform={shell.widgetPlatform}
-						userId={state.user.id}
-					/>
-				</>
-			)}
+			<div className="mx-auto max-w-5xl">
+				{state.status === 'loading' && <p>Chargement de la session</p>}
+				{state.status === 'anonymous' && <LoginPage controller={shell.controller} />}
+				{state.status === 'authenticated' && (
+					<>
+						<Header user={state.user} currency={shell.currency} onLogout={() => shell.controller.logout()} />
+						<MainNavigation session={shell.session} />
+						<Breadcrumbs trails={shell.breadcrumbs} />
+						<AppRoutes
+							navigator={navigator}
+							platform={shell.platform}
+							widgetPlatform={shell.widgetPlatform}
+							userId={state.user.id}
+						/>
+					</>
+				)}
+				<Toaster />
+			</div>
 		</NavigatorRouter>
 	);
 };

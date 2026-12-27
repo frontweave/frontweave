@@ -7,12 +7,13 @@
 	}
 
 	.ui-button {
-		padding: var(--mfe-space-2) var(--mfe-space-3);
-		border: 1px solid var(--mfe-color-primary);
+		height: 2rem;
+		padding: 0 0.625rem;
+		border: 1px solid transparent;
 		border-radius: var(--mfe-radius);
-		background: var(--mfe-color-primary);
+		background: var(--mfe-color-primary) padding-box;
 		color: var(--mfe-color-primary-text);
-		font: inherit;
+		font: 500 0.875rem / 1.25rem var(--mfe-font);
 		cursor: pointer;
 	}
 

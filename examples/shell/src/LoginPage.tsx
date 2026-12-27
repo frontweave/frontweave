@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { HttpError, type SessionController } from '@demo/platform';
+import { Button } from '@/components/ui/button';
 import DemoAccountButtons from './DemoAccountButtons';
 import type { Credentials } from './demoAccounts';
 
@@ -30,29 +31,35 @@ const LoginPage = ({ controller }: LoginPageProps) => {
 	return (
 		<>
 			<h2>Connexion</h2>
-			<form className="ui-card" onSubmit={handleSubmit}>
-				<label htmlFor="login-username">Identifiant</label>
+			<form className="flex max-w-sm flex-col gap-3 rounded-xl border border-border bg-card p-4 text-card-foreground" onSubmit={handleSubmit}>
+				<label htmlFor="login-username" className="text-sm font-medium">
+					Identifiant
+				</label>
 				<input
 					id="login-username"
-					className="ui-input"
+					className="h-8 rounded-lg border border-input bg-background px-2.5 text-sm"
 					autoComplete="username"
 					value={username}
 					onChange={(event) => setUsername(event.target.value)}
 				/>
-				<label htmlFor="login-password">Mot de passe</label>
+				<label htmlFor="login-password" className="text-sm font-medium">
+					Mot de passe
+				</label>
 				<input
 					id="login-password"
-					className="ui-input"
+					className="h-8 rounded-lg border border-input bg-background px-2.5 text-sm"
 					type="password"
 					autoComplete="current-password"
 					value={password}
 					onChange={(event) => setPassword(event.target.value)}
 				/>
-				<button type="submit" className="ui-button">
-					Se connecter
-				</button>
+				<Button type="submit">Se connecter</Button>
 			</form>
-			{error !== undefined && <p role="alert" className="ui-alert">{error}</p>}
+			{error !== undefined && (
+				<p role="alert" className="my-3 text-sm text-destructive">
+					{error}
+				</p>
+			)}
 			<DemoAccountButtons onSelect={attempt} />
 		</>
 	);

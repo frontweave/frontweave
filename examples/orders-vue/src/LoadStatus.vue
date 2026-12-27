@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Button } from '@/components/ui/button';
+
 defineProps<{ status: 'loading' | 'failed' }>();
 const emit = defineEmits<{ retry: [] }>();
 </script>
@@ -7,6 +9,6 @@ const emit = defineEmits<{ retry: [] }>();
 	<p v-if="status === 'loading'" role="status">Chargement</p>
 	<template v-else>
 		<p role="alert">Erreur de chargement</p>
-		<button type="button" class="ui-button" @click="emit('retry')">Réessayer</button>
+		<Button type="button" @click="emit('retry')">Réessayer</Button>
 	</template>
 </template>

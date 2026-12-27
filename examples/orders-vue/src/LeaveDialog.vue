@@ -1,11 +1,30 @@
 <script setup lang="ts">
+import {
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+
+defineProps<{ open: boolean }>();
 const emit = defineEmits<{ stay: []; leave: [] }>();
 </script>
 
 <template>
-	<div role="alertdialog" aria-label="Modifications non enregistrées" class="ui-card">
-		<p>Vous avez des modifications non enregistrées.</p>
-		<button type="button" class="ui-button" @click="emit('stay')">Rester</button>
-		<button type="button" class="ui-button" @click="emit('leave')">Quitter sans enregistrer</button>
-	</div>
+	<AlertDialog :open="open">
+		<AlertDialogContent @escape-key-down="emit('stay')">
+			<AlertDialogHeader>
+				<AlertDialogTitle>Modifications non enregistrées</AlertDialogTitle>
+				<AlertDialogDescription>Vous avez des modifications non enregistrées.</AlertDialogDescription>
+			</AlertDialogHeader>
+			<AlertDialogFooter>
+				<AlertDialogCancel @click="emit('stay')">Rester</AlertDialogCancel>
+				<AlertDialogAction variant="destructive" @click="emit('leave')">Quitter sans enregistrer</AlertDialogAction>
+			</AlertDialogFooter>
+		</AlertDialogContent>
+	</AlertDialog>
 </template>

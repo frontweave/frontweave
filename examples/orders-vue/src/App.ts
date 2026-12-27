@@ -1,3 +1,4 @@
+import './tailwind.css';
 import { defineVueApp } from 'mfe-flow/vue';
 import type { RemoteProps } from 'mfe-flow';
 import OrdersApp from './OrdersApp.vue';

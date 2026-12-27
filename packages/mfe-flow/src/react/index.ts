@@ -5,5 +5,6 @@ export { RemoteWidget } from './RemoteWidget.js';
 export { useStore } from './useStore.js';
 export { usePlatform } from './usePlatform.js';
 export { useNavigator } from './useNavigator.js';
+export { usePortalContainer } from './usePortalContainer.js';
 export { useLeaveGuard } from './useLeaveGuard.js';
 export type { LazyRemoteOptions, RemoteAppViewProps, RemoteErrorProps, RemoteWidgetProps } from './types.js';

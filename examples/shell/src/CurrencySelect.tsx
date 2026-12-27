@@ -21,8 +21,15 @@ const CurrencySelect = ({ currency }: CurrencySelectProps) => {
 
 	return (
 		<>
-			<label htmlFor="currency">Devise</label>
-			<select id="currency" value={selected} onChange={handleChange}>
+			<label htmlFor="currency" className="text-sm">
+				Devise
+			</label>
+			<select
+				id="currency"
+				className="h-8 rounded-lg border border-input bg-background px-2 text-sm"
+				value={selected}
+				onChange={handleChange}
+			>
 				{currencies.map((option) => (
 					<option key={option} value={option}>
 						{option}

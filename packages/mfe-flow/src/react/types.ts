@@ -15,6 +15,7 @@ export type LazyRemoteOptions = {
 type RemoteBaseOptions = PlatformOption & {
 	remotes: Remotes;
 	navigator: Navigator;
+	onPopupOpenChange?: (open: boolean) => void;
 	loading?: ReactNode;
 	error?: ComponentType<RemoteErrorProps>;
 };

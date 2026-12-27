@@ -3,6 +3,7 @@ import { computed, provide, watch } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
 import { fetchCart, type Breadcrumb } from '@demo/platform';
 import { useNavigator, usePlatform } from 'mfe-flow/vue';
+import { Button } from '@/components/ui/button';
 import LoadStatus from './LoadStatus.vue';
 import { findCartProduct } from './cart';
 import { orderCartKey } from './context';
@@ -42,7 +43,7 @@ watch(breadcrumbs, (items) => platform.setBreadcrumbs(items), { immediate: true 
 	<template v-else-if="state.status === 'ready'">
 		<h2 class="title">Commande {{ state.data.id }}</h2>
 		<RouterLink to="/">Toutes les commandes</RouterLink>
-		<button v-if="canOpenInvoice" type="button" class="ui-button" @click="openInvoice(state.data.id)">Ouvrir la facture</button>
+		<Button v-if="canOpenInvoice" type="button" @click="openInvoice(state.data.id)">Ouvrir la facture</Button>
 		<nav class="ui-tabs" aria-label="Onglets">
 			<RouterLink :to="`/${state.data.id}`">Articles</RouterLink>
 			<RouterLink :to="`/${state.data.id}/customer`">Client</RouterLink>

@@ -73,6 +73,7 @@ export const createFakePlatform = (firstName?: string) => {
 		),
 		currency: createStore<'USD' | 'EUR'>('EUR'),
 		setBreadcrumbs: vi.fn(),
+		notify: vi.fn(),
 	};
 
 	const calls = (path: string, method: 'GET' | 'PUT' = 'GET') =>

@@ -6,6 +6,7 @@ import type { Navigator } from '../router/index.js';
 import { NavigatorLocationStrategy } from './navigatorLocationStrategy.js';
 import { NAVIGATOR } from './navigatorToken.js';
 import { PLATFORM } from './platformToken.js';
+import { PORTAL_CONTAINER } from './portalContainerToken.js';
 import type { AngularAppOptions } from './types.js';
 
 const createNavigatorLocationStrategy = (navigator: Navigator): NavigatorLocationStrategy =>
@@ -15,12 +16,13 @@ export const defineAngularApp = <Props extends object>(
 	component: Type<unknown>,
 	options: AngularAppOptions = {},
 ): RemoteApp<Props> => ({
-	mount: async ({ element, navigator, platform, props }) => {
+	mount: async ({ element, navigator, platform, portalContainer, props }) => {
 		const appRef = await createApplication({
 			providers: [
 				...(options.providers ?? []),
 				{ provide: NAVIGATOR, useValue: navigator },
 				{ provide: PLATFORM, useValue: platform },
+				{ provide: PORTAL_CONTAINER, useValue: portalContainer },
 				{ provide: LocationStrategy, useFactory: createNavigatorLocationStrategy, deps: [NAVIGATOR] },
 			],
 		});

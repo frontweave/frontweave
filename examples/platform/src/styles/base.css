@@ -1,0 +1,22 @@
+@layer theme, base, mfe-ui, components, utilities;
+
+@import 'tailwindcss/preflight.css' layer(base);
+
+@layer base {
+	*,
+	::before,
+	::after {
+		border-color: var(--border);
+		outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+	}
+
+	h1 {
+		font-size: 1.5rem;
+		font-weight: 600;
+	}
+
+	h2 {
+		font-size: 1.25rem;
+		font-weight: 600;
+	}
+}

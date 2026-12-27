@@ -1,15 +1,36 @@
-type LeaveDialogProps = { onStay(): void; onLeave(): void };
+import {
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
-const LeaveDialog = ({ onStay, onLeave }: LeaveDialogProps) => (
-	<div role="alertdialog" aria-label="Modifications non enregistrées" className="ui-card">
-		<p>Vous avez des modifications non enregistrées.</p>
-		<button type="button" className="ui-button" onClick={onStay}>
-			Rester
-		</button>
-		<button type="button" className="ui-button" onClick={onLeave}>
-			Quitter sans enregistrer
-		</button>
-	</div>
+type LeaveDialogProps = { open: boolean; onStay(): void; onLeave(): void };
+
+const LeaveDialog = ({ open, onStay, onLeave }: LeaveDialogProps) => (
+	<AlertDialog open={open}>
+		<AlertDialogContent
+			onEscapeKeyDown={(event) => {
+				event.preventDefault();
+				onStay();
+			}}
+		>
+			<AlertDialogHeader>
+				<AlertDialogTitle>Modifications non enregistrées</AlertDialogTitle>
+				<AlertDialogDescription>Vous avez des modifications non enregistrées.</AlertDialogDescription>
+			</AlertDialogHeader>
+			<AlertDialogFooter>
+				<AlertDialogCancel onClick={onStay}>Rester</AlertDialogCancel>
+				<AlertDialogAction variant="destructive" onClick={onLeave}>
+					Quitter sans enregistrer
+				</AlertDialogAction>
+			</AlertDialogFooter>
+		</AlertDialogContent>
+	</AlertDialog>
 );
 
 export default LeaveDialog;

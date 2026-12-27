@@ -8,6 +8,7 @@ import {
 	logoutButton,
 	remotes,
 	shellLink,
+	stock,
 	test,
 } from './support/multi-fixtures.js';
 import type { Remote } from './support/multi-fixtures.js';
@@ -85,21 +86,29 @@ test('the shell title color is unchanged after visiting all remotes', async ({ p
 	}
 });
 
-test('ui-button looks the same in the shell and the four remotes', async ({ page, deployed, signIn }) => {
+test('the primary button looks the same in the four remotes and the shell, with or without shadcn', async ({
+	page,
+	deployed,
+	signIn,
+}) => {
 	void deployed;
 	await signIn('admin');
-	await expect(logoutButton(page)).toHaveClass(/(^|\s)ui-button(\s|$)/);
-	const expected = await look(logoutButton(page));
+	await open(page, stock);
+	const expected = await look(appOf(page, stock).getByRole('button', { name: /^Compteur/ }));
 	expect(expected.radius).not.toBe('0px');
 	expect(expected.background).not.toBe('rgba(0, 0, 0, 0)');
 
 	for (const remote of remotes) {
 		await open(page, remote);
-		const button = appOf(page, remote).locator('button.ui-button:enabled').first();
-		await expect(button).toBeVisible();
+		const button = appOf(page, remote).getByRole('button', { name: /^Compteur/ });
 		await page.mouse.move(0, 0);
 		await expect.poll(() => look(button), { message: remote.name }).toEqual(expected);
 	}
+
+	await logoutButton(page).click();
+	const signInButton = page.getByRole('button', { name: 'Se connecter', exact: true });
+	await page.mouse.move(0, 0);
+	await expect.poll(() => look(signInButton), { message: 'shell' }).toEqual(expected);
 });
 
 for (const remote of remotes) {

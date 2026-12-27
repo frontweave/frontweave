@@ -10,5 +10,5 @@
 	<StockTitle>Introuvable</StockTitle>
 {:else}
 	<p role="alert">Erreur de chargement</p>
-	<button type="button" onclick={onRetry}>Réessayer</button>
+	<button class="ui-button" type="button" onclick={onRetry}>Réessayer</button>
 {/if}

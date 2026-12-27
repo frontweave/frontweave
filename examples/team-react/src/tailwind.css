@@ -1,0 +1,6 @@
+@layer theme, base, mfe-ui, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme) prefix(team);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(team);
+@import 'shadcn/tailwind.css';
+@import '@demo/platform/tailwind-theme.css';

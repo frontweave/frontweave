@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { mountRemoteApp } from '../app/mountRemoteApp.js';
 import type { RemoteAppMount } from '../app/types.js';
 import { DefaultRemoteError } from './DefaultRemoteError.js';
@@ -21,14 +21,20 @@ export const UntypedRemoteView = ({
 	platform,
 	basePath,
 	props = NO_PROPS,
+	onPopupOpenChange,
 	loading = null,
 	error: ErrorView = DefaultRemoteError,
 }: UntypedRemoteViewProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const mountRef = useRef<RemoteAppMount<object> | undefined>(undefined);
 	const propsRef = useRef<object>(props);
+	const onPopupOpenChangeRef = useRef(onPopupOpenChange);
 	const [attempt, setAttempt] = useState(0);
 	const [status, setStatus] = useState<MountStatus>(LOADING);
+
+	useLayoutEffect(() => {
+		onPopupOpenChangeRef.current = onPopupOpenChange;
+	});
 
 	useEffect(() => {
 		const container = containerRef.current;
@@ -42,6 +48,7 @@ export const UntypedRemoteView = ({
 			navigator: navigator.scope(basePath),
 			platform,
 			props: propsRef.current,
+			onPopupOpenChange: (open) => onPopupOpenChangeRef.current?.(open),
 			onReady: () => setStatus({ kind: 'ready' }),
 			onError: (error) => setStatus({ kind: 'failed', error }),
 		});

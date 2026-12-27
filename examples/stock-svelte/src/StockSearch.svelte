@@ -31,8 +31,8 @@
 
 <StockTitle>Stock</StockTitle>
 <form onsubmit={search}>
-	<label>Rechercher <input name="q" type="search" value={query} /></label>
-	<button type="submit">Rechercher</button>
+	<label>Rechercher <input class="ui-input" name="q" type="search" value={query} /></label>
+	<button class="ui-button" type="submit">Rechercher</button>
 </form>
 {#if products.current.status === 'ready'}
 	<StockList products={products.current.data} />

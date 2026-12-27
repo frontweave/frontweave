@@ -1,12 +1,17 @@
 import { useState } from 'react';
-import { Link, NavLink, Outlet, useLocation } from 'react-router';
+import { Link, NavLink, Outlet, useLocation, type NavLinkRenderProps } from 'react-router';
 import { usePlatform } from 'mfe-flow/react';
+import { Badge } from '@/components/ui/badge';
+import { Button, buttonVariants } from '@/components/ui/button';
 import ResourceBoundary from './ResourceBoundary';
 import styles from './TeamApp.module.css';
 import { memberName, readSavedMember } from './member';
 import { useMemberQuery } from './teamApi';
 
 type MemberLayoutProps = { id: string };
+
+const tabClassName = ({ isActive }: NavLinkRenderProps): string =>
+	buttonVariants({ variant: isActive ? 'secondary' : 'ghost' });
 
 const MemberLayout = ({ id }: MemberLayoutProps) => {
 	const platform = usePlatform();
@@ -22,16 +27,24 @@ const MemberLayout = ({ id }: MemberLayoutProps) => {
 			{(member) => (
 				<>
 					<h2 className={styles.title}>{memberName(member)}</h2>
-					{member === savedMember && <p role="status">Modifications enregistrées</p>}
-					<p className="ui-actions">
-						<Link to="/">Toute l'équipe</Link>
-						{canEdit && <Link to={`/${id}/edit`}>Modifier</Link>}
-					</p>
-					<nav className="ui-tabs" aria-label="Onglets">
-						<NavLink to={`/${id}`} end>
+					{member === savedMember && <Badge role="status">Modifications enregistrées</Badge>}
+					<div className="team:flex team:flex-wrap team:gap-2">
+						<Button asChild variant="outline">
+							<Link to="/">Toute l'équipe</Link>
+						</Button>
+						{canEdit && (
+							<Button asChild>
+								<Link to={`/${id}/edit`}>Modifier</Link>
+							</Button>
+						)}
+					</div>
+					<nav className="team:flex team:gap-2" aria-label="Onglets">
+						<NavLink to={`/${id}`} end className={tabClassName}>
 							Profil
 						</NavLink>
-						<NavLink to={`/${id}/orders`}>Commandes</NavLink>
+						<NavLink to={`/${id}/orders`} className={tabClassName}>
+							Commandes
+						</NavLink>
 					</nav>
 					<Outlet context={member} />
 				</>

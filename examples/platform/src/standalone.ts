@@ -1,5 +1,6 @@
 /// <reference path="./css.d.ts" />
 import './styles/tokens.css';
+import './styles/base.css';
 import './styles/ui.css';
 import { mountRemoteApp, type RemoteApp } from 'mfe-flow/app';
 import { createBrowserNavigator, interceptLinks } from 'mfe-flow/router';
@@ -25,12 +26,22 @@ const signIn = async (session: SessionController): Promise<void> => {
 	}
 };
 
+const createStatusNotifier = (): ((message: string) => void) => {
+	const status = document.createElement('div');
+	status.setAttribute('role', 'status');
+	return (message) => {
+		status.textContent = message;
+		document.body.append(status);
+	};
+};
+
 const createStandalonePlatform = (session: SessionController): Platform => ({
 	session: toSession(session),
 	currency: createStore<Currency>('EUR'),
 	setBreadcrumbs: (items) => {
 		document.title = items.map((item) => item.label).join(' / ');
 	},
+	notify: createStatusNotifier(),
 });
 
 export const mountStandalone = async (app: RemoteApp<NoProps>): Promise<void> => {

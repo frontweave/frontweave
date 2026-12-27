@@ -17,7 +17,7 @@ const Breadcrumbs = ({ trails }: BreadcrumbsProps) => {
 
 	return (
 		<nav aria-label="Fil d'Ariane">
-			<ol className="ui-actions">
+			<ol className="my-3 flex flex-wrap items-center gap-3">
 				{items.map(({ label, href }, index) => (
 					<li key={index}>{href === undefined ? label : <Link to={href}>{label}</Link>}</li>
 				))}

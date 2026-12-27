@@ -38,6 +38,7 @@ export type Platform = {
 	session: Session;
 	currency: ReadableStore<Currency>;
 	setBreadcrumbs(items: readonly Breadcrumb[]): void;
+	notify(message: string): void;
 };
 
 export type NoProps = Record<string, never>;

@@ -1,9 +1,11 @@
 import { createRevocableNavigator } from '../router/createRevocableNavigator.js';
+import { createPortalContainer } from './createPortalContainer.js';
 import type { MountedApp, MountRemoteAppOptions, RemoteAppMount } from './types.js';
 
 export const mountRemoteApp = <Props extends object>(options: MountRemoteAppOptions<Props>): RemoteAppMount<Props> => {
 	const element = document.createElement('div');
 	options.container.append(element);
+	const portal = createPortalContainer(options.container, options.onPopupOpenChange);
 	const { navigator, revoke } = createRevocableNavigator(options.navigator);
 	let latestProps = options.props;
 	let mounted: MountedApp<Props> | undefined;
@@ -13,6 +15,7 @@ export const mountRemoteApp = <Props extends object>(options: MountRemoteAppOpti
 		closed = true;
 		revoke();
 		element.remove();
+		portal.remove();
 		const app = mounted;
 		mounted = undefined;
 		void app?.unmount();
@@ -36,6 +39,7 @@ export const mountRemoteApp = <Props extends object>(options: MountRemoteAppOpti
 			element,
 			navigator,
 			platform: options.platform,
+			portalContainer: portal.element,
 			props: mountProps,
 			onError: (error) => {
 				if (!closed) {

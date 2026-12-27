@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { SerializedError } from '@reduxjs/toolkit';
 import { isNotFound } from '@demo/platform';
+import { Button } from '@/components/ui/button';
 import NotFound from './NotFound';
 import type { TeamQueryError } from './teamBaseQuery';
 
@@ -28,9 +29,9 @@ const ResourceBoundary = <T,>({ resource, children }: ResourceBoundaryProps<T>) 
 	return (
 		<>
 			<p role="alert">Erreur de chargement</p>
-			<button type="button" className="ui-button" onClick={() => void refetch()}>
+			<Button type="button" onClick={() => void refetch()}>
 				Réessayer
-			</button>
+			</Button>
 		</>
 	);
 };

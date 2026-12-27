@@ -20,9 +20,11 @@ const previews: { remote: Remote; button: string; title: string; link: string; n
 	{ remote: orders, button: 'Aperçu de la commande 1', title: 'Commande 1', link: orders.backLink, next: orders.listTitle },
 ];
 
-const preview = (page: Page) => page.getByRole('region', { name: 'Aperçu', exact: true });
+const preview = (page: Page) => page.getByRole('dialog', { name: 'Aperçu', exact: true });
 
 const openPreview = (page: Page, button: string) => page.getByRole('button', { name: button, exact: true }).click();
+
+const closePreview = (page: Page) => preview(page).getByRole('button', { name: 'Fermer', exact: true }).click();
 
 const openInvoice = (page: Page) => page.getByRole('button', { name: 'Ouvrir la facture', exact: true });
 
@@ -60,17 +62,18 @@ test.describe('home previews', () => {
 
 			await expect(preview(page).getByRole('heading', { level: 2, name: next, exact: true })).toBeVisible();
 			await expect(page).toHaveURL('/');
-			expect(await breadcrumbs(page).allInnerTexts()).toEqual(trail);
-			await preview(page).getByRole('button', { name: 'Fermer', exact: true }).click();
+			await closePreview(page);
 			await expect(preview(page)).toHaveCount(0);
+			expect(await breadcrumbs(page).allInnerTexts()).toEqual(trail);
 			await expect(appOf(page, remote)).toHaveCount(0);
 		});
 	}
 
-	test('opening the other preview replaces the first', async ({ page }) => {
+	test('opening another preview after closing the first shows only the second', async ({ page }) => {
 		await openPreview(page, 'Aperçu du stock');
 		await expect(appOf(page, stock)).toBeVisible();
 
+		await closePreview(page);
 		await openPreview(page, 'Aperçu de la commande 1');
 
 		await expect(appOf(page, orders)).toBeVisible();
@@ -100,18 +103,21 @@ test.describe('home previews', () => {
 	});
 
 	test('a dirty form in a preview blocks leaving the page', async ({ page }) => {
+		await shellLink(page, stock.title).click();
+		await expect(heading(page, stock.listTitle)).toBeVisible();
+		await shellLink(page, 'Accueil').click();
 		await openPreview(page, 'Aperçu de la commande 1');
 		await appLink(page, orders, 'Client').click();
 		const note = page.getByLabel('Note', { exact: true });
 		await note.fill('Brouillon');
 		const dialog = page.getByRole('alertdialog', { name: 'Modifications non enregistrées', exact: true });
 
-		await shellLink(page, stock.title).click();
+		await page.goBack();
 		await dialog.getByRole('button', { name: 'Rester', exact: true }).click();
 
 		await expect(page).toHaveURL('/');
 		await expect(note).toHaveValue('Brouillon');
-		await shellLink(page, stock.title).click();
+		await page.goBack();
 		await dialog.getByRole('button', { name: 'Quitter sans enregistrer', exact: true }).click();
 		await expect(page).toHaveURL('/stock');
 		await expect(heading(page, stock.listTitle)).toBeVisible();

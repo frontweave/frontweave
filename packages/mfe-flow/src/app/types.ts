@@ -8,12 +8,14 @@ export type PlatformOption = unknown extends RegisteredPlatform
 export type AppContext = {
 	platform: RegisteredPlatform;
 	navigator: Navigator;
+	portalContainer: HTMLElement;
 };
 
 export type MountContext<Props extends object> = {
 	element: HTMLElement;
 	navigator: Navigator;
 	platform: RegisteredPlatform;
+	portalContainer: HTMLElement;
 	props: Props;
 	onError(error: unknown): void;
 };
@@ -38,5 +40,6 @@ export type MountRemoteAppOptions<Props extends object> = PlatformOption & {
 	navigator: Navigator;
 	props: Props;
 	onReady(): void;
+	onPopupOpenChange?: ((open: boolean) => void) | undefined;
 	onError(error: unknown): void;
 };

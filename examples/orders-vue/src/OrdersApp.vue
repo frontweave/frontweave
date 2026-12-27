@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import { RouterView } from 'vue-router';
 import { usePlatform, useStore } from 'mfe-flow/vue';
+import { Button } from '@/components/ui/button';
 
 const platform = usePlatform();
 const sessionState = useStore(platform.session.state);
@@ -15,7 +16,7 @@ const count = ref(0);
 	<section class="ui-card" data-testid="orders-app">
 		<p>Framework : Vue</p>
 		<p data-testid="orders-user">{{ firstName }}</p>
-		<button type="button" class="ui-button" @click="count += 1">Compteur : {{ count }}</button>
+		<Button type="button" @click="count += 1">Compteur : {{ count }}</Button>
 		<RouterView />
 	</section>
 </template>

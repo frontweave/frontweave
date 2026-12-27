@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { usePlatform } from 'mfe-flow/react';
+import { Button } from '@/components/ui/button';
 import ResourceBoundary from './ResourceBoundary';
 import styles from './TeamApp.module.css';
 import { memberName } from './member';
@@ -25,17 +26,25 @@ const TeamListPage = () => {
 			<ResourceBoundary resource={members}>
 				{({ users, total }) => (
 					<>
-						<ul>
+						<ul className="team:grid team:gap-2">
 							{users.map((member) => (
 								<li key={member.id}>
 									<Link to={`/${member.id}`}>{memberName(member)}</Link>
 								</li>
 							))}
 						</ul>
-						<p className="ui-actions">
-							{page > 1 && <Link to={`/?page=${page - 1}`}>Page précédente</Link>}
-							{page * PAGE_SIZE < total && <Link to={`/?page=${page + 1}`}>Page suivante</Link>}
-						</p>
+						<div className="team:flex team:gap-2">
+							{page > 1 && (
+								<Button asChild variant="outline">
+									<Link to={`/?page=${page - 1}`}>Page précédente</Link>
+								</Button>
+							)}
+							{page * PAGE_SIZE < total && (
+								<Button asChild variant="outline">
+									<Link to={`/?page=${page + 1}`}>Page suivante</Link>
+								</Button>
+							)}
+						</div>
 					</>
 				)}
 			</ResourceBoundary>

@@ -11,12 +11,20 @@
 	},
 	"dependencies": {
 		"@demo/platform": "workspace:*",
+		"@lucide/vue": "1.96.0",
+		"@vueuse/core": "15.1.0",
+		"class-variance-authority": "0.7.1",
+		"cn": "0.5.2",
 		"mfe-flow": "workspace:*",
+		"reka-ui": "2.13.1",
 		"vue": "3.5.48",
 		"vue-router": "5.7.7"
 	},
 	"devDependencies": {
+		"@tailwindcss/vite": "4.3.5",
 		"@vitejs/plugin-vue": "6.1.2",
+		"shadcn-vue": "2.9.0",
+		"tailwindcss": "4.3.5",
 		"typescript": "6.0.3",
 		"vite": "8.4.6",
 		"vue-tsc": "3.4.5"

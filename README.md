@@ -161,8 +161,36 @@ Un remote utilise la bibliothèque de son choix, sans configuration dans `mfe-fl
 - `tokens.css` : variables CSS (couleurs, espacements, thème sombre), chargées une fois par le shell.
 - `ui.css` : classes communes facultatives, dans `@layer mfe-ui`. Le style scopé d'un remote gagne toujours.
 - Le reste est scopé par chaque framework. Pas de sélecteur de balise global (`nav`, `label`), ni dans le shell ni dans un remote : il s'appliquerait partout.
-- Un remote lancé seul charge ces deux fichiers avec `mountStandalone`.
+- `base.css` : reset de Tailwind, chargé une fois par le shell. Un remote ne le charge jamais dans le shell.
+- Un remote lancé seul charge ces trois fichiers avec `mountStandalone`.
 - Angular avec Analog : garder `externalizeStyles: false`, sinon les styles sont demandés au serveur du shell en développement.
+
+### Tailwind et shadcn
+
+La démo utilise shadcn dans le shell et `team-react`, shadcn-vue dans `orders-vue`, et rien de tout cela dans `stock-svelte` et `billing-angular`.
+
+- Le contrat entre les apps est le jeu de variables CSS de shadcn (`--primary`, `--radius`), pas les composants : chaque app garde sa propre copie.
+- Chaque remote a un préfixe Tailwind (`prefix(team)`, `"prefix": "team"` dans `components.json`). Sans lui, les classes d'un remote chargé plus tard peuvent écraser celles du shell.
+- Un remote importe `tailwindcss/theme.css` et `tailwindcss/utilities.css`, jamais `tailwindcss` en entier.
+- Chaque fichier CSS commence par le même ordre : `@layer theme, base, mfe-ui, components, utilities;`.
+- Le reset du shell s'applique aussi aux remotes : un `<input>` ou un `<button>` sans classe n'a plus de bordure.
+- shadcn-vue 2.9.0 préfixe par erreur la valeur `'popper'` dans `SelectContent.vue` : à corriger après `add`.
+
+### Popups et drawers d'un remote
+
+Une popup sort du remote pour s'afficher dans `document.body`. Si le remote est lui-même dans un drawer du shell, le drawer la croit étrangère : il se ferme ou bloque la popup. `usePortalContainer()` (React, Vue, Svelte) et `injectPortalContainer()` (Angular) donnent le bon emplacement :
+
+```tsx
+<DialogPrimitive.Portal container={usePortalContainer()}>
+```
+
+```vue
+<DialogPortal :to="portalContainer">
+```
+
+À écrire une fois dans chaque composant `ui` qui ouvre un portail. L'élément est retiré avec le remote.
+
+Côté shell, `onPopupOpenChange` de `RemoteWidget` prévient qu'une popup est ouverte, pour qu'Échap ne ferme pas aussi le drawer. Exemple : `examples/shell/src/RemotePopupLayer.tsx`.
 
 ## Tests
 
@@ -182,3 +210,5 @@ pnpm test:e2e
 - Le CSS global d'un remote n'est pas isolé : utiliser les styles scopés de chaque framework.
 - Une erreur survenue après le montage n'est remontée au shell que pour React.
 - Le HMR de Svelte remet à zéro l'état local du composant modifié.
+- Un dialog du shell centré avec `transform` ou `translate` décale les popups `fixed` du remote qu'il contient. Un drawer collé au bord n'a pas ce problème.
+- Un lien `<a>` simple dans une popup de `RemoteWidget` n'est pas intercepté : utiliser le lien du routeur du framework.

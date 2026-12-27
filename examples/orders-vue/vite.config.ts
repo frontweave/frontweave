@@ -1,9 +1,12 @@
+import { fileURLToPath } from 'node:url';
+import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vite';
 import { mfeRemote } from 'mfe-flow/vite';
 
 export default defineConfig({
 	plugins: [
+		tailwindcss(),
 		vue(),
 		mfeRemote({
 			name: 'orders',
@@ -14,6 +17,7 @@ export default defineConfig({
 		}),
 	],
 	resolve: {
+		alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
 		dedupe: ['vue', 'vue-router'],
 	},
 	server: {
