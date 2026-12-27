@@ -4,8 +4,10 @@ import type { AppContext } from '../app/types.js';
 
 export const ReactAppContext = createContext<AppContext | undefined>(undefined);
 
+export const useOptionalAppContext = (): AppContext | undefined => useContext(ReactAppContext);
+
 export const useAppContext = (hook: string): AppContext => {
-	const context = useContext(ReactAppContext);
+	const context = useOptionalAppContext();
 	if (context === undefined) {
 		throw createOutsideAppError(hook);
 	}

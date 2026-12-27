@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Review } from '@demo/platform';
+	import StockNote from './StockNote.svelte';
 
 	let { reviews }: { reviews: readonly Review[] } = $props();
 </script>
@@ -12,3 +13,4 @@
 		</li>
 	{/each}
 </ul>
+<StockNote />

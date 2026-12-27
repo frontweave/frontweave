@@ -12,13 +12,16 @@ export type LazyRemoteOptions = {
 	error?: ComponentType<RemoteErrorProps>;
 };
 
-export type RemoteViewOptions = PlatformOption & {
+type RemoteBaseOptions = PlatformOption & {
 	remotes: Remotes;
 	navigator: Navigator;
-	basePath: string;
 	loading?: ReactNode;
 	error?: ComponentType<RemoteErrorProps>;
 };
+
+export type RemoteViewOptions = RemoteBaseOptions & { basePath: string };
+
+export type RemoteWidgetOptions = RemoteBaseOptions & { initialPath?: string };
 
 type RemoteTarget<Remote extends RemoteName, Module extends RemoteModule<Remote>> = {
 	remote: Remote;
@@ -35,4 +38,13 @@ export type RemoteAppViewProps<
 
 export type RemoteAppViewComponent = <Remote extends RemoteName, Module extends RemoteModule<Remote>>(
 	props: RemoteAppViewProps<Remote, Module>,
+) => ReactElement;
+
+export type RemoteWidgetProps<
+	Remote extends RemoteName = RemoteName,
+	Module extends RemoteModule<Remote> = RemoteModule<Remote>,
+> = RemoteWidgetOptions & RemoteTarget<Remote, Module> & RequiredPropsOption<RemoteProps<Remote, Module>>;
+
+export type RemoteWidgetComponent = <Remote extends RemoteName, Module extends RemoteModule<Remote>>(
+	props: RemoteWidgetProps<Remote, Module>,
 ) => ReactElement;

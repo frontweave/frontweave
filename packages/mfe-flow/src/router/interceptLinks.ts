@@ -1,12 +1,5 @@
+import { findLink, isPlainLinkClick, isSameTabLink, linkPath } from './linkClicks.js';
 import type { Navigator } from './types.js';
-
-const isPrimaryClickWithoutModifier = (event: MouseEvent): boolean =>
-	event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-
-const isLinkWithHref = (node: EventTarget): node is HTMLAnchorElement =>
-	node instanceof HTMLAnchorElement && node.hasAttribute('href');
-
-const findLink = (event: MouseEvent): HTMLAnchorElement | undefined => event.composedPath().find(isLinkWithHref);
 
 const isHashOnlyChange = (link: HTMLAnchorElement): boolean =>
 	link.pathname === window.location.pathname &&
@@ -14,16 +7,11 @@ const isHashOnlyChange = (link: HTMLAnchorElement): boolean =>
 	link.hash !== window.location.hash;
 
 const isNavigableLink = (link: HTMLAnchorElement): boolean =>
-	(link.target === '' || link.target === '_self') &&
-	!link.hasAttribute('download') &&
-	link.origin === window.location.origin &&
-	!isHashOnlyChange(link);
-
-const linkPath = (link: HTMLAnchorElement): string => `${link.pathname}${link.search}${link.hash}`;
+	isSameTabLink(link) && link.origin === window.location.origin && !isHashOnlyChange(link);
 
 export const interceptLinks = (navigator: Navigator, target: Document | HTMLElement): (() => void) => {
 	const onClick = (event: Event): void => {
-		if (!(event instanceof MouseEvent) || event.defaultPrevented || !isPrimaryClickWithoutModifier(event)) {
+		if (!isPlainLinkClick(event)) {
 			return;
 		}
 		const link = findLink(event);

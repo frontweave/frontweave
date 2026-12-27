@@ -18,6 +18,7 @@ export type Shell = {
 	currency: Store<Currency>;
 	breadcrumbs: ReadableStore<BreadcrumbTrail>;
 	platform: Platform;
+	widgetPlatform: Platform;
 };
 
 export const createShell = (controller: SessionController, navigator: Navigator): Shell => {
@@ -31,6 +32,11 @@ export const createShell = (controller: SessionController, navigator: Navigator)
 			breadcrumbs.set({ segment: firstSegment(navigator.path), items });
 		},
 	};
+	const widgetPlatform: Platform = {
+		session,
+		currency,
+		setBreadcrumbs: () => undefined,
+	};
 
-	return { controller, session, currency, breadcrumbs, platform };
+	return { controller, session, currency, breadcrumbs, platform, widgetPlatform };
 };

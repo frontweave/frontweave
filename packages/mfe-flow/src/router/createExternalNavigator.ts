@@ -31,14 +31,15 @@ export const createExternalNavigator = (navigator: Navigator): ExternalNavigator
 		get state() {
 			return navigator.state;
 		},
-		push: (path, state) => write(() => navigator.push(path, state)),
-		replace: (path, state) => write(() => navigator.replace(path, state)),
+		push: (path, state) => write(() => navigator.push(path, state, { force: true })),
+		replace: (path, state) => write(() => navigator.replace(path, state, { force: true })),
 		createHref: (path) => navigator.createHref(path),
 		go(delta, options = {}) {
-			if (options.silent === true && delta !== 0) {
+			const silent = options.silent === true;
+			if (silent && delta !== 0) {
 				skipNextPop = true;
 			}
-			navigator.go(delta);
+			navigator.go(delta, { force: silent });
 		},
 		subscribe: (listener) =>
 			navigator.subscribe((update) => {

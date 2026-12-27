@@ -12,6 +12,7 @@ import { useLoader } from './useLoader';
 const route = useRoute();
 const platform = usePlatform();
 const navigator = useNavigator();
+const canOpenInvoice = platform.session.hasAccess('billing.read');
 const { state, retry } = useLoader(
 	() => toRouteId(route.params.id),
 	(id, signal) => fetchCart(platform.session, id, signal),
@@ -19,6 +20,9 @@ const { state, retry } = useLoader(
 const cart = computed(() => (state.value.status === 'ready' ? state.value.data : undefined));
 const productTitle = computed(() => findCartProduct(cart.value, toRouteId(route.params.productId))?.title);
 const orderLabel = computed(() => String(route.params.id));
+const openInvoice = (id: number): void => {
+	navigator.root.push(`/billing/${id}`);
+};
 const breadcrumbs = computed<Breadcrumb[]>(() => {
 	const items: Breadcrumb[] = [
 		{ label: 'Commandes', href: navigator.createHref('/') },
@@ -38,6 +42,7 @@ watch(breadcrumbs, (items) => platform.setBreadcrumbs(items), { immediate: true 
 	<template v-else-if="state.status === 'ready'">
 		<h2 class="title">Commande {{ state.data.id }}</h2>
 		<RouterLink to="/">Toutes les commandes</RouterLink>
+		<button v-if="canOpenInvoice" type="button" class="ui-button" @click="openInvoice(state.data.id)">Ouvrir la facture</button>
 		<nav class="ui-tabs" aria-label="Onglets">
 			<RouterLink :to="`/${state.data.id}`">Articles</RouterLink>
 			<RouterLink :to="`/${state.data.id}/customer`">Client</RouterLink>

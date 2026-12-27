@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import type { Member, MemberChanges } from '@demo/platform';
-import { useNavigator, usePlatform } from 'mfe-flow/react';
+import { useLeaveGuard, useNavigator, usePlatform } from 'mfe-flow/react';
+import LeaveDialog from './LeaveDialog';
 import { memberName } from './member';
 import { memberBreadcrumbs } from './memberBreadcrumbs';
 import styles from './TeamApp.module.css';
@@ -15,6 +16,9 @@ const toChanges = (member: Member): MemberChanges => ({
 	email: member.email,
 });
 
+const differsFrom = (values: MemberChanges, member: Member): boolean =>
+	values.firstName !== member.firstName || values.lastName !== member.lastName || values.email !== member.email;
+
 const MemberEditor = ({ member }: MemberEditorProps) => {
 	const platform = usePlatform();
 	const navigator = useNavigator();
@@ -24,6 +28,7 @@ const MemberEditor = ({ member }: MemberEditorProps) => {
 	const [sending, setSending] = useState(false);
 	const [failed, setFailed] = useState(false);
 	const openRef = useRef(false);
+	const leave = useLeaveGuard(!sending && differsFrom(values, member));
 
 	useEffect(() => {
 		openRef.current = true;
@@ -99,6 +104,7 @@ const MemberEditor = ({ member }: MemberEditorProps) => {
 				</button>
 			</form>
 			{failed && <p role="alert">Enregistrement impossible</p>}
+			{leave.isBlocked && <LeaveDialog onStay={leave.cancel} onLeave={leave.proceed} />}
 		</>
 	);
 };

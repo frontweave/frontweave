@@ -74,6 +74,45 @@ interceptLinks(navigator, document);
 
 Un lien `<a href="/billing/2">` passe d'un framework à l'autre sans recharger la page.
 
+### Sortir d'un remote depuis le code
+
+Le router d'un remote ne voit que son préfixe : `navigate('/billing/3')` dans `team` mène à `/team/billing/3`. Pour aller ailleurs, passer par `root`, le `navigator` de la page :
+
+```ts
+useNavigator().root.push('/billing/3'); // injectNavigator() en Angular
+```
+
+### Afficher un remote dans un drawer ou une carte
+
+`RemoteWidget` monte le même remote avec une navigation en mémoire. Il ne change jamais l'URL de la page.
+
+```tsx
+<RemoteWidget remotes={remotes} remote="orders" module="App" initialPath="/1" navigator={navigator} platform={widgetPlatform} />
+```
+
+- Changer `initialPath` remonte le remote.
+- `root` sort du widget et navigue dans la page.
+- Donner au widget un `platform` adapté si le remote modifie le shell. La démo neutralise `setBreadcrumbs` (`examples/shell/src/createShell.ts`).
+
+### Prévenir avant de quitter un formulaire
+
+```tsx
+const { isBlocked, proceed, cancel } = useLeaveGuard(isDirty && !isSending);
+```
+
+| Framework | Fonction | `isDirty` |
+|---|---|---|
+| React | `useLeaveGuard` (`mfe-flow/react`) | booléen |
+| Vue | `useLeaveGuard` (`mfe-flow/vue`) | ref ou fonction |
+| Svelte | `useLeaveGuard` (`mfe-flow/svelte`) | fonction |
+| Angular | `injectLeaveGuard` (`mfe-flow/angular-router`) | signal ou fonction |
+
+- Le garde couvre les liens du shell, ceux du remote, les boutons Précédent et Suivant, et la fermeture de l'onglet (message du navigateur).
+- Il se déclenche seulement si le chemin change, pas pour `?page=2`.
+- Afficher sa propre boîte de dialogue quand `isBlocked` est vrai.
+- Dans le shell, passer le `navigator` : `useLeaveGuard(isDirty, { navigator })`.
+- `useBlocker` de React Router ne marche pas dans un remote : utiliser `useLeaveGuard`.
+
 Un composant React partagé par un package lié du workspace doit être dans `shared`, ou exclu de `@vitejs/plugin-react`. Sinon React Refresh confond la copie du shell et celle du remote.
 
 ## Partager la session et l'état
@@ -138,7 +177,8 @@ pnpm test:e2e
 - Le serveur d'un remote doit répondre 404 pour un fichier absent et autoriser le CORS.
 - Pas de préchargement des remotes, ni de vérification des modules exposés, ni de SSR.
 - Mélanger des remotes Vite et Rspack n'est pas testé.
-- Un remote ne peut pas encore bloquer une navigation qui le quitte (formulaire non enregistré).
+- Fermer un `RemoteWidget` ou se déconnecter démonte le remote sans demander : c'est au shell de confirmer.
+- `RemoteWidget` et `RemoteAppView` n'existent que pour un shell React.
 - Le CSS global d'un remote n'est pas isolé : utiliser les styles scopés de chaque framework.
 - Une erreur survenue après le montage n'est remontée au shell que pour React.
 - Le HMR de Svelte remet à zéro l'état local du composant modifié.

@@ -1,10 +1,12 @@
 import { Component, inject } from '@angular/core';
 import { formatPrice } from '@demo/platform';
 import { injectPlatform, injectStore } from 'mfe-flow/angular';
+import { BillingNoteComponent } from './billing-note.component';
 import { CurrentInvoiceService } from './current-invoice.service';
 
 @Component({
 	selector: 'app-billing-payment-page',
+	imports: [BillingNoteComponent],
 	template: `
 		@if (invoice.cart(); as cart) {
 			<p>
@@ -13,6 +15,7 @@ import { CurrentInvoiceService } from './current-invoice.service';
 			<p>
 				Montant dû : <span data-testid="billing-due">{{ formatPrice(cart.discountedTotal, currency()) }}</span>
 			</p>
+			<app-billing-note />
 		}
 	`,
 })

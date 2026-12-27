@@ -52,6 +52,10 @@
 			"types": "./dist/angular/index.d.ts",
 			"default": "./dist/angular/index.js"
 		},
+		"./angular-router": {
+			"types": "./dist/angular-router/index.d.ts",
+			"default": "./dist/angular-router/index.js"
+		},
 		"./vite": {
 			"types": "./dist/vite/index.d.ts",
 			"default": "./dist/vite/index.js"

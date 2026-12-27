@@ -29,3 +29,10 @@ export const joinPath = (base: string, path: string): string => {
 	const joined = pathname === '/' ? base || '/' : `${base}${pathname}`;
 	return `${joined}${suffix}`;
 };
+
+const PATH_ORIGIN = 'http://localhost';
+
+export const pathnameOf = (path: string): string => new URL(path, PATH_ORIGIN).pathname;
+
+export const leavesPathname = (current: string, next: string): boolean =>
+	new URL(next, `${PATH_ORIGIN}${pathnameOf(current)}`).pathname !== pathnameOf(current);

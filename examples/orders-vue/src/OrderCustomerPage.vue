@@ -2,6 +2,7 @@
 import { fetchMember } from '@demo/platform';
 import { usePlatform } from 'mfe-flow/vue';
 import LoadStatus from './LoadStatus.vue';
+import OrderNote from './OrderNote.vue';
 import { useOrderCart } from './context';
 import { useLoader } from './useLoader';
 
@@ -20,6 +21,7 @@ const { state, retry } = useLoader(
 		<p>{{ state.data.firstName }} {{ state.data.lastName }}</p>
 		<p>{{ state.data.email }}</p>
 		<a :href="`/team/${cart.userId}`">Voir la fiche équipe</a>
+		<OrderNote />
 	</template>
 </template>
 

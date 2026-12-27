@@ -17,21 +17,22 @@ export const createScopedNavigator = (root: Navigator, base: string): Navigator 
 	readInside();
 
 	return {
+		root: root.root,
 		get path() {
 			return readInside().path;
 		},
 		get state() {
 			return readInside().state;
 		},
-		push(path, state) {
-			root.push(joinPath(base, path), state);
+		push(path, state, options) {
+			root.push(joinPath(base, path), state, options);
 			readInside();
 		},
-		replace(path, state) {
-			root.replace(joinPath(base, path), state);
+		replace(path, state, options) {
+			root.replace(joinPath(base, path), state, options);
 			readInside();
 		},
-		go: (delta) => root.go(delta),
+		go: (delta, options) => root.go(delta, options),
 		createHref: (path) => root.createHref(joinPath(base, path)),
 		subscribe: (listener) =>
 			root.subscribe((update) => {
@@ -43,5 +44,6 @@ export const createScopedNavigator = (root: Navigator, base: string): Navigator 
 				listener({ ...update, path });
 			}),
 		scope: (basePath) => createScopedNavigator(root, normalizeBase(`${base}/${basePath}`)),
+		block: (blocker) => root.block(blocker),
 	};
 };

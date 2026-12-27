@@ -5,11 +5,11 @@ import type { Platform } from '@demo/platform';
 import HomePage from './HomePage';
 import { remoteEntries, remotes } from './remotes';
 
-type AppRoutesProps = { navigator: Navigator; platform: Platform; userId: number };
+type AppRoutesProps = { navigator: Navigator; platform: Platform; widgetPlatform: Platform; userId: number };
 
-const AppRoutes = ({ navigator, platform, userId }: AppRoutesProps) => (
+const AppRoutes = ({ navigator, platform, widgetPlatform, userId }: AppRoutesProps) => (
 	<Routes>
-		<Route index element={<HomePage />} />
+		<Route index element={<HomePage navigator={navigator} platform={widgetPlatform} />} />
 		{remoteEntries.map(({ name }) => (
 			<Route
 				key={name}
