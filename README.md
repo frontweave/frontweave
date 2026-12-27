@@ -1,4 +1,4 @@
-# mfe-flow
+# frontweave
 
 Micro-frontends Vite multi-framework (React, Vue, Svelte, Angular), sans Nx : chaque remote se déploie seul, une session ouverte survit à un redéploiement, et on ne lance en local que les remotes sur lesquels on travaille.
 
@@ -16,7 +16,7 @@ pnpm exec mfe add orders --vue
 
 - `apps/shell` est l'application hôte. `packages/platform` contient ce que les apps partagent : type `Platform`, thème, variables CSS.
 - La session n'est pas fournie : l'ajouter à `Platform`, comme dans `examples/platform`.
-- Le package n'est pas publié. Depuis ce dépôt, après `pnpm build:package` : `pnpm mfe init ../mon-projet`. Le projet créé dépend alors du dossier local de `mfe-flow`.
+- Le package n'est pas publié. Depuis ce dépôt, après `pnpm build:package` : `pnpm mfe init ../mon-projet`. Le projet créé dépend alors du dossier local de `frontweave`.
 - pnpm et npm sont testés. Le gestionnaire est celui qui lance la commande.
 
 ## Lancer la démo
@@ -66,7 +66,7 @@ plugins: [react(), mfeHost()]
 - `url` est l'adresse déployée. `MFE_TEAM_URL` la remplace, par exemple en CI.
 - `path` et `port` sont facultatifs pour un remote qui vit dans un autre dépôt.
 - `standalone` (facultatif) est le module dont `mfe add` importe `mountStandalone` pour lancer un remote seul.
-- Dans le shell, `remoteList` de `virtual:mfe-flow/remotes` donne les noms et les titres pour construire le menu.
+- Dans le shell, `remoteList` de `virtual:frontweave/remotes` donne les noms et les titres pour construire le menu.
 - Sans `mfe.json`, `mfeRemote({ name, exposes, shared })` et `mfeHost({ name, remotes, shared })` restent possibles : voir `examples/host` et `examples/catalog`.
 
 ## Vérifier la configuration
@@ -95,10 +95,10 @@ interceptLinks(navigator, document);
 
 | Framework | Déclarer l'app exposée | Brancher le router |
 |---|---|---|
-| React | `defineReactApp` (`mfe-flow/react`) | `NavigatorRouter` (`mfe-flow/react-router`) |
-| Vue | `defineVueApp` (`mfe-flow/vue`) | `createNavigatorHistory` (`mfe-flow/vue-router`) |
-| Svelte | `defineSvelteApp` (`mfe-flow/svelte`) | `createCurrentPath` (`mfe-flow/svelte`) |
-| Angular | `defineAngularApp` (`mfe-flow/angular`) | automatique avec `provideRouter` |
+| React | `defineReactApp` (`frontweave/react`) | `NavigatorRouter` (`frontweave/react-router`) |
+| Vue | `defineVueApp` (`frontweave/vue`) | `createNavigatorHistory` (`frontweave/vue-router`) |
+| Svelte | `defineSvelteApp` (`frontweave/svelte`) | `createCurrentPath` (`frontweave/svelte`) |
+| Angular | `defineAngularApp` (`frontweave/angular`) | automatique avec `provideRouter` |
 
 Un lien `<a href="/billing/2">` passe d'un framework à l'autre sans recharger la page.
 
@@ -130,10 +130,10 @@ const { isBlocked, proceed, cancel } = useLeaveGuard(isDirty && !isSending);
 
 | Framework | Fonction | `isDirty` |
 |---|---|---|
-| React | `useLeaveGuard` (`mfe-flow/react`) | booléen |
-| Vue | `useLeaveGuard` (`mfe-flow/vue`) | ref ou fonction |
-| Svelte | `useLeaveGuard` (`mfe-flow/svelte`) | fonction |
-| Angular | `injectLeaveGuard` (`mfe-flow/angular-router`) | signal ou fonction |
+| React | `useLeaveGuard` (`frontweave/react`) | booléen |
+| Vue | `useLeaveGuard` (`frontweave/vue`) | ref ou fonction |
+| Svelte | `useLeaveGuard` (`frontweave/svelte`) | fonction |
+| Angular | `injectLeaveGuard` (`frontweave/angular-router`) | signal ou fonction |
 
 - Le garde couvre les liens du shell, ceux du remote, les boutons Précédent et Suivant, et la fermeture de l'onglet (message du navigateur).
 - Il se déclenche seulement si le chemin change, pas pour `?page=2`.
@@ -149,14 +149,14 @@ Un composant React partagé par un package lié du workspace doit être dans `sh
 
 - Le shell crée la session, fait le login et le refresh, et garde le token d'accès en mémoire.
 - Chaque remote lit `platform` avec `usePlatform()` (`injectPlatform()` en Angular) : `session.state`, `session.hasAccess(droit)`, `session.request(chemin)`, `currency`, `setBreadcrumbs`.
-- Un état partagé est un `createStore` (`mfe-flow/store`). Il se lit avec `useStore` (React, Vue), `createStoreValue` (Svelte) ou `injectStore` (Angular).
+- Un état partagé est un `createStore` (`frontweave/store`). Il se lit avec `useStore` (React, Vue), `createStoreValue` (Svelte) ou `injectStore` (Angular).
 - `key={user.id}` sur `RemoteAppView` démonte le remote quand l'utilisateur change.
 
 Les types se déclarent une seule fois, dans le package de l'entreprise :
 
 ```ts
 declare global {
-	namespace MfeFlow {
+	namespace Frontweave {
 		interface Register {
 			platform: Platform;
 			remotes: { orders: { App: { highlightId?: number } } };
@@ -171,7 +171,7 @@ declare global {
 
 ### Utiliser Redux, Pinia, NgRx ou Zustand
 
-Un remote utilise la bibliothèque de son choix, sans configuration dans `mfe-flow`. `examples/team-react` le montre avec Redux Toolkit.
+Un remote utilise la bibliothèque de son choix, sans configuration dans `frontweave`. `examples/team-react` le montre avec Redux Toolkit.
 
 - Créer le store dans le composant racine (`useState(() => createTeamStore(platform))`), pas au niveau du module. Sinon il garde les données de l'utilisateur précédent.
 - Appeler l'API avec `platform.session.request`, passé en `extraArgument`.

@@ -25,7 +25,7 @@ import {
 	test,
 } from './support/multi-fixtures.js';
 
-const refreshTokenKey = 'mfe-flow:refresh-token';
+const refreshTokenKey = 'frontweave:refresh-token';
 
 const storedRefreshToken = (page: Page) => page.evaluate((key) => localStorage.getItem(key), refreshTokenKey);
 

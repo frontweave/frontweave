@@ -2,8 +2,8 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/ui.css';
-import { mountStandalone as mountStandaloneApp, type RemoteApp } from 'mfe-flow/app';
-import { createStore } from 'mfe-flow/store';
+import { mountStandalone as mountStandaloneApp, type RemoteApp } from 'frontweave/app';
+import { createStore } from 'frontweave/store';
 import { createSession } from './createSession';
 import { toSession } from './toSession';
 import type { Currency, NoProps, Platform, SessionController } from './types';

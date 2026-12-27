@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { RedirectCommand, Router, type CanActivateFn } from '@angular/router';
-import { injectPlatform } from 'mfe-flow/angular';
+import { injectPlatform } from 'frontweave/angular';
 
 export const billingForbiddenPath = 'acces-refuse';
 

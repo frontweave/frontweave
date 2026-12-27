@@ -1,7 +1,7 @@
 import { Component, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { fetchCarts, formatPrice } from '@demo/platform';
-import { injectPlatform, injectStore } from 'mfe-flow/angular';
+import { injectPlatform, injectStore } from 'frontweave/angular';
 
 @Component({
 	selector: 'app-billing-list-page',

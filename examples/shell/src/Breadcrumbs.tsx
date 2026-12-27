@@ -1,6 +1,6 @@
 import type { Breadcrumb } from '@demo/platform';
-import { useStore } from 'mfe-flow/react';
-import type { ReadableStore } from 'mfe-flow/store';
+import { useStore } from 'frontweave/react';
+import type { ReadableStore } from 'frontweave/store';
 import { Link, useLocation } from 'react-router';
 import type { BreadcrumbTrail } from './createShell';
 import { firstSegment } from './firstSegment';

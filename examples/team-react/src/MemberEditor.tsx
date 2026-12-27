@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import type { Member, MemberChanges } from '@demo/platform';
-import { useLeaveGuard, useNavigator, usePlatform } from 'mfe-flow/react';
+import { useLeaveGuard, useNavigator, usePlatform } from 'frontweave/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';

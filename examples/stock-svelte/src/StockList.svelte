@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Product } from '@demo/platform';
-	import { useNavigator } from 'mfe-flow/svelte';
+	import { useNavigator } from 'frontweave/svelte';
 
 	let { products }: { products: readonly Product[] } = $props();
 

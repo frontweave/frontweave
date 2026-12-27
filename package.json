@@ -1,12 +1,12 @@
 {
-	"name": "mfe-flow-workspace",
+	"name": "frontweave-workspace",
 	"version": "0.0.0",
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"build:package": "pnpm --filter mfe-flow run build",
+		"build:package": "pnpm --filter frontweave run build",
 		"build": "pnpm run build:package && pnpm --filter \"./examples/**\" run build",
-		"type-check": "pnpm run build:package && pnpm -r run type-check && pnpm --filter mfe-flow run test:types",
+		"type-check": "pnpm run build:package && pnpm -r run type-check && pnpm --filter frontweave run test:types",
 		"dev": "pnpm run build:package && MFE_LOCAL=catalog,cart pnpm --parallel --filter @demo/host --filter @demo/catalog --filter @demo/cart run dev",
 		"dev:multi": "pnpm run build:package && mfe dev",
 		"mfe": "mfe",
@@ -19,7 +19,7 @@
 	"devDependencies": {
 		"@playwright/test": "1.66.1",
 		"@types/node": "22",
-		"mfe-flow": "workspace:*",
+		"frontweave": "workspace:*",
 		"typescript": "7.1.2"
 	}
 }

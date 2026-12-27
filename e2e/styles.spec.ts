@@ -70,7 +70,7 @@ for (const [label, order] of [
 test('the shell title color is unchanged after visiting all remotes', async ({ page, deployed, signIn }) => {
 	void deployed;
 	await signIn('admin');
-	const title = page.getByRole('heading', { level: 1, name: 'mfe-flow multi-framework' });
+	const title = page.getByRole('heading', { level: 1, name: 'frontweave multi-framework' });
 	const home = heading(page, 'Accueil');
 	const before = { title: await color(title), home: await color(home) };
 

@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { mfeRemote } from 'mfe-flow/vite';
+import { mfeRemote } from 'frontweave/vite';
 
 export default defineConfig({
 	plugins: [

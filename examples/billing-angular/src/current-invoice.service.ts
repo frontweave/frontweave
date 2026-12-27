@@ -1,6 +1,6 @@
 import { computed, Injectable, resource, signal } from '@angular/core';
 import { fetchCart } from '@demo/platform';
-import { injectPlatform } from 'mfe-flow/angular';
+import { injectPlatform } from 'frontweave/angular';
 import { isInvoiceId } from './invoice-id';
 
 @Injectable()

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import { useLeaveGuard, usePlatform } from 'mfe-flow/vue';
+import { useLeaveGuard, usePlatform } from 'frontweave/vue';
 import { Button } from '@/components/ui/button';
 import LeaveDialog from './LeaveDialog.vue';
 

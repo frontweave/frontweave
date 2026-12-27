@@ -1,6 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { mfeHost } from 'mfe-flow/vite';
+import { mfeHost } from 'frontweave/vite';
 
 export default defineConfig({
 	plugins: [

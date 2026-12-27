@@ -1,6 +1,6 @@
 import './tailwind.css';
-import { defineVueApp } from 'mfe-flow/vue';
-import type { RemoteProps } from 'mfe-flow';
+import { defineVueApp } from 'frontweave/vue';
+import type { RemoteProps } from 'frontweave';
 import OrdersApp from './OrdersApp.vue';
 import { createOrdersRouter } from './router';
 

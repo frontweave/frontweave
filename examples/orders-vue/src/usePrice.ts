@@ -1,5 +1,5 @@
 import { formatPrice } from '@demo/platform';
-import { usePlatform, useStore } from 'mfe-flow/vue';
+import { usePlatform, useStore } from 'frontweave/vue';
 
 export const usePrice = (): ((amount: number) => string) => {
 	const currency = useStore(usePlatform().currency);

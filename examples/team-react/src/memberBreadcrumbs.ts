@@ -1,5 +1,5 @@
 import type { Breadcrumb, Member } from '@demo/platform';
-import type { Navigator } from 'mfe-flow/router';
+import type { Navigator } from 'frontweave/router';
 import { memberName } from './member';
 
 export const memberBreadcrumbs = (navigator: Navigator, member: Member, ...trail: Breadcrumb[]): Breadcrumb[] => [

@@ -1,7 +1,7 @@
 import type { Platform } from '@demo/platform';
-import type { MountedApp } from 'mfe-flow/app';
-import { createBrowserNavigator } from 'mfe-flow/router';
-import type { BrowserNavigator } from 'mfe-flow/router';
+import type { MountedApp } from 'frontweave/app';
+import { createBrowserNavigator } from 'frontweave/router';
+import type { BrowserNavigator } from 'frontweave/router';
 import { vi } from 'vitest';
 import app from '../../src/App';
 

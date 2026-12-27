@@ -1,6 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { injectPlatform, injectStore } from 'mfe-flow/angular';
+import { injectPlatform, injectStore } from 'frontweave/angular';
 
 @Component({
 	selector: 'app-billing',

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { searchProducts } from '@demo/platform';
-	import { useNavigator, usePlatform } from 'mfe-flow/svelte';
+	import { useNavigator, usePlatform } from 'frontweave/svelte';
 	import ResourceStatus from './ResourceStatus.svelte';
 	import StockList from './StockList.svelte';
 	import StockTitle from './StockTitle.svelte';

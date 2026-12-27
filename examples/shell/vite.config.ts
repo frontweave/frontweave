@@ -2,12 +2,12 @@ import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import { mfeHost } from 'mfe-flow/vite';
+import { mfeHost } from 'frontweave/vite';
 
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
-		react({ exclude: [/\/node_modules\//, /\/mfe-flow\/dist\//] }),
+		react({ exclude: [/\/node_modules\//, /\/frontweave\/dist\//] }),
 		mfeHost(),
 	],
 	resolve: {

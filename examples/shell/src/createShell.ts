@@ -6,8 +6,8 @@ import {
 	type Session,
 	type SessionController,
 } from '@demo/platform';
-import type { Navigator } from 'mfe-flow/router';
-import { createStore, type ReadableStore, type Store } from 'mfe-flow/store';
+import type { Navigator } from 'frontweave/router';
+import { createStore, type ReadableStore, type Store } from 'frontweave/store';
 import { toast } from 'sonner';
 import { firstSegment } from './firstSegment';
 

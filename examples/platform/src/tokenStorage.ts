@@ -1,5 +1,5 @@
-export const REFRESH_TOKEN_KEY = 'mfe-flow:refresh-token';
-export const USER_ID_KEY = 'mfe-flow:user-id';
+export const REFRESH_TOKEN_KEY = 'frontweave:refresh-token';
+export const USER_ID_KEY = 'frontweave:user-id';
 
 export type RefreshTokenStorage = {
 	read(): string | undefined;

@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import { fetchCarts } from '@demo/platform';
-import { usePlatform } from 'mfe-flow/vue';
+import { usePlatform } from 'frontweave/vue';
 import LoadStatus from './LoadStatus.vue';
 import { toPageNumber } from './routeParams';
 import { useLoader } from './useLoader';

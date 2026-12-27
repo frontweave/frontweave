@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { RouterView } from 'vue-router';
 import { ConfigProvider } from 'reka-ui';
-import { usePlatform, usePortalContainer, useStore } from 'mfe-flow/vue';
+import { usePlatform, usePortalContainer, useStore } from 'frontweave/vue';
 import { Button } from '@/components/ui/button';
 
 const platform = usePlatform();

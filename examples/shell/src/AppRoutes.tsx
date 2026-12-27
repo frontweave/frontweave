@@ -1,6 +1,6 @@
 import { Route, Routes } from 'react-router';
-import { RemoteAppView } from 'mfe-flow/react';
-import type { Navigator } from 'mfe-flow/router';
+import { RemoteAppView } from 'frontweave/react';
+import type { Navigator } from 'frontweave/router';
 import type { Platform } from '@demo/platform';
 import HomePage from './HomePage';
 import { remoteEntries, remotes } from './remotes';

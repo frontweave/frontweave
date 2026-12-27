@@ -4,8 +4,8 @@ export const accents = ['neutral', 'blue', 'rose'] as const;
 
 export type Accent = (typeof accents)[number];
 
-const THEME_STORAGE_KEY = 'mfe-flow:theme';
-const ACCENT_STORAGE_KEY = 'mfe-flow:accent';
+const THEME_STORAGE_KEY = 'frontweave:theme';
+const ACCENT_STORAGE_KEY = 'frontweave:accent';
 
 export const toAccent = (value: string | null): Accent | undefined => accents.find((accent) => accent === value);
 

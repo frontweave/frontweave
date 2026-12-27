@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { useLeaveGuard } from 'mfe-flow/svelte';
+	import { useLeaveGuard } from 'frontweave/svelte';
 	import LeaveDialog from './LeaveDialog.svelte';
 
 	let draft = $state('');

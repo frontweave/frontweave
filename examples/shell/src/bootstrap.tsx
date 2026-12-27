@@ -5,7 +5,7 @@ import './tailwind.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createSession } from '@demo/platform';
-import { createBrowserNavigator, interceptLinks } from 'mfe-flow/router';
+import { createBrowserNavigator, interceptLinks } from 'frontweave/router';
 import App from './App';
 import { createShell } from './createShell';
 import { restoreTheme } from './useTheme';

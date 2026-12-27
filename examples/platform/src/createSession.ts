@@ -1,4 +1,4 @@
-import { createStore } from 'mfe-flow/store';
+import { createStore } from 'frontweave/store';
 import { createApiClient } from './apiClient';
 import { createAuthApi, type Profile } from './authApi';
 import { createAuthenticatedRequest } from './authenticatedRequest';

@@ -1,6 +1,6 @@
 import { HttpError } from '@demo/platform';
 import type { Member, Platform, RequestOptions, SessionState } from '@demo/platform';
-import { createStore } from 'mfe-flow/store';
+import { createStore } from 'frontweave/store';
 import { vi } from 'vitest';
 
 export const SESSION_SECRET = 'access-secret-token';

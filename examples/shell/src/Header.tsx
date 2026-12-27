@@ -1,5 +1,5 @@
 import type { Currency, SessionUser } from '@demo/platform';
-import type { Store } from 'mfe-flow/store';
+import type { Store } from 'frontweave/store';
 import { Button } from '@/components/ui/button';
 import CurrencySelect from './CurrencySelect';
 import styles from './Header.module.css';
@@ -10,7 +10,7 @@ type HeaderProps = { user: SessionUser; currency: Store<Currency>; onLogout(): v
 const Header = ({ user, currency, onLogout }: HeaderProps) => (
 	<header className="flex items-center justify-between gap-3">
 		<div className="flex items-center gap-3">
-			<h1 className={styles.title}>mfe-flow multi-framework</h1>
+			<h1 className={styles.title}>frontweave multi-framework</h1>
 			<p data-testid="session-user" className="text-sm text-muted-foreground">
 				{`${user.firstName} ${user.lastName} (${user.role})`}
 			</p>

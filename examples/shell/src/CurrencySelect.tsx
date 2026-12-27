@@ -1,7 +1,7 @@
 import type { ChangeEvent } from 'react';
 import type { Currency } from '@demo/platform';
-import { useStore } from 'mfe-flow/react';
-import type { Store } from 'mfe-flow/store';
+import { useStore } from 'frontweave/react';
+import type { Store } from 'frontweave/store';
 
 const currencies: readonly Currency[] = ['EUR', 'USD'];
 

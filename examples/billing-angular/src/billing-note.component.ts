@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { injectLeaveGuard } from 'mfe-flow/angular-router';
+import { injectLeaveGuard } from 'frontweave/angular-router';
 import { BillingLeaveDialogComponent } from './billing-leave-dialog.component';
 
 @Component({

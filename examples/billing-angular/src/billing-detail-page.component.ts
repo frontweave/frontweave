@@ -1,7 +1,7 @@
 import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { isNotFound } from '@demo/platform';
-import { injectNavigator, injectPlatform } from 'mfe-flow/angular';
+import { injectNavigator, injectPlatform } from 'frontweave/angular';
 import { CurrentInvoiceService } from './current-invoice.service';
 import { isInvoiceId } from './invoice-id';
 

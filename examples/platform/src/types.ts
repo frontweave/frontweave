@@ -1,4 +1,4 @@
-import type { ReadableStore } from 'mfe-flow/store';
+import type { ReadableStore } from 'frontweave/store';
 import type mfe from '../../../mfe.json';
 
 export type Role = 'admin' | 'moderator' | 'user';
@@ -49,7 +49,7 @@ type DemoRemotes = {
 };
 
 declare global {
-	namespace MfeFlow {
+	namespace Frontweave {
 		interface Register {
 			platform: Platform;
 			remotes: DemoRemotes;

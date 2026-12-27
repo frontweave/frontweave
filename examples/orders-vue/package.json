@@ -15,7 +15,7 @@
 		"@vueuse/core": "15.1.0",
 		"class-variance-authority": "0.7.1",
 		"cn": "0.5.2",
-		"mfe-flow": "workspace:*",
+		"frontweave": "workspace:*",
 		"reka-ui": "2.13.1",
 		"vue": "3.5.48",
 		"vue-router": "5.7.7"

@@ -5,8 +5,8 @@ import { FakeApi } from './fake-api';
 import { MemoryStorage } from './memory-storage';
 
 export const BASE_URL = 'https://api.test';
-export const REFRESH_KEY = 'mfe-flow:refresh-token';
-export const USER_KEY = 'mfe-flow:user-id';
+export const REFRESH_KEY = 'frontweave:refresh-token';
+export const USER_KEY = 'frontweave:user-id';
 export const CREDENTIALS = { username: 'emilys', password: 'emilyspass' };
 
 const controllers: SessionController[] = [];

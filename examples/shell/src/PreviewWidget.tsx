@@ -1,6 +1,6 @@
 import type { Platform } from '@demo/platform';
-import { RemoteWidget } from 'mfe-flow/react';
-import type { Navigator } from 'mfe-flow/router';
+import { RemoteWidget } from 'frontweave/react';
+import type { Navigator } from 'frontweave/router';
 import { remotes } from './remotes';
 
 export type PreviewName = 'stock' | 'orders' | 'team';

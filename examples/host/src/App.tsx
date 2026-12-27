@@ -1,6 +1,6 @@
 import { useState, type ComponentType } from 'react';
 import { SessionProvider } from '@demo/session';
-import { lazyRemote } from 'mfe-flow/react';
+import { lazyRemote } from 'frontweave/react';
 import { remotes } from './remotes';
 
 type Page = 'catalog' | 'details' | 'cart';
@@ -20,7 +20,7 @@ const App = () => {
 
 	return (
 		<SessionProvider userName={userName}>
-			<h1>mfe-flow</h1>
+			<h1>frontweave</h1>
 			<label htmlFor="user-name">Utilisateur</label>
 			<input id="user-name" value={userName} onChange={(event) => setUserName(event.target.value)} />
 			<nav>
@@ -34,7 +34,7 @@ const App = () => {
 					Panier
 				</button>
 			</nav>
-			<main>{ActivePage === null ? <p>Bienvenue dans la démo mfe-flow.</p> : <ActivePage />}</main>
+			<main>{ActivePage === null ? <p>Bienvenue dans la démo frontweave.</p> : <ActivePage />}</main>
 		</SessionProvider>
 	);
 };

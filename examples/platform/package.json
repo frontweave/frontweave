@@ -16,7 +16,7 @@
 		"test": "vitest run"
 	},
 	"dependencies": {
-		"mfe-flow": "workspace:*",
+		"frontweave": "workspace:*",
 		"tw-animate-css": "1.5.0",
 		"tailwindcss": "4.3.5"
 	},

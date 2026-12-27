@@ -1,5 +1,5 @@
 import { useParams } from 'react-router';
-import { usePlatform } from 'mfe-flow/react';
+import { usePlatform } from 'frontweave/react';
 import MemberEdit from './MemberEdit';
 import NotFound from './NotFound';
 import styles from './TeamApp.module.css';

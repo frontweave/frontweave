@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { usePlatform } from 'mfe-flow/react';
+import { usePlatform } from 'frontweave/react';
 import { Button } from '@/components/ui/button';
 import ResourceBoundary from './ResourceBoundary';
 import styles from './TeamApp.module.css';

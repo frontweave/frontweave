@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useOutletContext } from 'react-router';
 import type { Member } from '@demo/platform';
-import { useNavigator, usePlatform } from 'mfe-flow/react';
+import { useNavigator, usePlatform } from 'frontweave/react';
 import ResourceBoundary from './ResourceBoundary';
 import { memberBreadcrumbs } from './memberBreadcrumbs';
 import { useMemberCartsQuery } from './teamApi';

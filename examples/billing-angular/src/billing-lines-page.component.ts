@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { formatPrice } from '@demo/platform';
-import { injectPlatform, injectStore } from 'mfe-flow/angular';
+import { injectPlatform, injectStore } from 'frontweave/angular';
 import { CurrentInvoiceService } from './current-invoice.service';
 
 @Component({

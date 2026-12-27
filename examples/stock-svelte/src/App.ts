@@ -1,6 +1,6 @@
-import type { RemoteProps } from 'mfe-flow';
-import type { RemoteApp } from 'mfe-flow/app';
-import { defineSvelteApp } from 'mfe-flow/svelte';
+import type { RemoteProps } from 'frontweave';
+import type { RemoteApp } from 'frontweave/app';
+import { defineSvelteApp } from 'frontweave/svelte';
 import StockApp from './StockApp.svelte';
 
 type StockAppProps = RemoteProps<'stock', 'App'>;

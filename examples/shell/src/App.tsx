@@ -1,6 +1,6 @@
-import { useStore } from 'mfe-flow/react';
-import { NavigatorRouter } from 'mfe-flow/react-router';
-import type { Navigator } from 'mfe-flow/router';
+import { useStore } from 'frontweave/react';
+import { NavigatorRouter } from 'frontweave/react-router';
+import type { Navigator } from 'frontweave/router';
 import { Toaster } from '@/components/ui/sonner';
 import AppRoutes from './AppRoutes';
 import Breadcrumbs from './Breadcrumbs';

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { Platform } from '@demo/platform';
-import type { Navigator } from 'mfe-flow/router';
+import type { Navigator } from 'frontweave/router';
 import { Button } from '@/components/ui/button';
 import {
 	Sheet,

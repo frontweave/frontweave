@@ -76,7 +76,7 @@ for (const remote of remotes) {
 
 		test('a shell link opens the list', async ({ page, signIn }) => {
 			await signIn('admin');
-			await expect(page.getByRole('heading', { level: 1, name: 'mfe-flow multi-framework' })).toBeVisible();
+			await expect(page.getByRole('heading', { level: 1, name: 'frontweave multi-framework' })).toBeVisible();
 			await expect(heading(page, 'Accueil')).toBeVisible();
 
 			await openFromShell(page, remote);

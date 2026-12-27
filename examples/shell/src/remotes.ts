@@ -1,7 +1,7 @@
 import type { Permission } from '@demo/platform';
-import remoteDefinitions, { remoteList } from 'virtual:mfe-flow/remotes';
-import type { RemoteName } from 'mfe-flow';
-import { createRemotes } from 'mfe-flow/runtime';
+import remoteDefinitions, { remoteList } from 'virtual:frontweave/remotes';
+import type { RemoteName } from 'frontweave';
+import { createRemotes } from 'frontweave/runtime';
 
 export const remotes = createRemotes(remoteDefinitions);
 

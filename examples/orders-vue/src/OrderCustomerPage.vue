@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { fetchMember } from '@demo/platform';
-import { usePlatform } from 'mfe-flow/vue';
+import { usePlatform } from 'frontweave/vue';
 import LoadStatus from './LoadStatus.vue';
 import OrderNote from './OrderNote.vue';
 import { useOrderCart } from './context';

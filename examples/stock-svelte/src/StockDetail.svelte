@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { fetchProduct, formatPrice, type Breadcrumb, type Product } from '@demo/platform';
-	import { createStoreValue, useNavigator, usePlatform } from 'mfe-flow/svelte';
+	import { createStoreValue, useNavigator, usePlatform } from 'frontweave/svelte';
 	import ResourceStatus from './ResourceStatus.svelte';
 	import StockReviews from './StockReviews.svelte';
 	import StockTitle from './StockTitle.svelte';

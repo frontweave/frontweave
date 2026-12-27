@@ -1,6 +1,6 @@
 <script lang="ts">
-	import type { Navigator } from 'mfe-flow/router';
-	import { createCurrentPath, createStoreValue, usePlatform } from 'mfe-flow/svelte';
+	import type { Navigator } from 'frontweave/router';
+	import { createCurrentPath, createStoreValue, usePlatform } from 'frontweave/svelte';
 	import StockCategory from './StockCategory.svelte';
 	import StockDetail from './StockDetail.svelte';
 	import StockSearch from './StockSearch.svelte';

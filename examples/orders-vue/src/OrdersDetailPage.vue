@@ -2,7 +2,7 @@
 import { computed, provide, watch } from 'vue';
 import { RouterLink, RouterView, useRoute } from 'vue-router';
 import { fetchCart, type Breadcrumb } from '@demo/platform';
-import { useNavigator, usePlatform } from 'mfe-flow/vue';
+import { useNavigator, usePlatform } from 'frontweave/vue';
 import { Button } from '@/components/ui/button';
 import LoadStatus from './LoadStatus.vue';
 import { findCartProduct } from './cart';

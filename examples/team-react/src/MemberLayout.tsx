@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, type NavLinkRenderProps } from 'react-router';
-import { usePlatform } from 'mfe-flow/react';
+import { usePlatform } from 'frontweave/react';
 import { Badge } from '@/components/ui/badge';
 import { Button, buttonVariants } from '@/components/ui/button';
 import ResourceBoundary from './ResourceBoundary';
