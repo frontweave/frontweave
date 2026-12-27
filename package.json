@@ -5,6 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"build:package": "pnpm --filter frontweave run build",
+		"build:create": "pnpm --filter create-frontweave run build",
 		"build": "pnpm run build:package && pnpm --filter \"./examples/**\" run build",
 		"type-check": "pnpm run build:package && pnpm -r run type-check && pnpm --filter frontweave run test:types",
 		"dev": "pnpm run build:package && MFE_LOCAL=catalog,cart pnpm --parallel --filter @demo/host --filter @demo/catalog --filter @demo/cart run dev",

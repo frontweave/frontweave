@@ -4,8 +4,8 @@ import type { CliIo } from '../io.js';
 import { nextSteps } from './nextSteps.js';
 import { planWorkspace } from './planWorkspace.js';
 
-export const runInit = async (command: InitCommand, io: CliIo): Promise<number> => {
-	const plan = planWorkspace(command, io);
+export const runInit = async (command: InitCommand, io: CliIo, frontweave: string): Promise<number> => {
+	const plan = planWorkspace(command, io, frontweave);
 	const created = await writeGeneratedFiles(plan.directory, '', plan.files);
 	for (const file of created) {
 		io.log(`created ${file}`);

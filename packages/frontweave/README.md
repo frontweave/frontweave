@@ -31,7 +31,7 @@ Micro-frontends for Vite. Put React, Vue, Svelte and Angular apps in one page, w
 You need Node 20.19 or later in version 20, or 22.12 and later.
 
 ```sh
-npx frontweave@alpha init my-app
+npm create frontweave@alpha my-app
 cd my-app
 npm install
 npx mfe add orders --vue
@@ -41,7 +41,7 @@ npx mfe dev
 
 Open http://localhost:4100 and click **Orders**. You have a React shell and a Vue app in the same page. Edit `apps/orders/src/HomePage.vue`: the page updates without a reload.
 
-With pnpm, use `pnpm dlx frontweave@alpha init my-app`, `pnpm install` and `pnpm exec mfe`.
+With pnpm, use `pnpm create frontweave@alpha my-app`, `pnpm install` and `pnpm exec mfe`.
 
 ## How it works
 
@@ -65,7 +65,7 @@ frontweave is built on [Module Federation](https://module-federation.io).
 
 | Command | What it does |
 |---|---|
-| `mfe init <folder>` | Creates a workspace with a shell and a platform package |
+| `npm create frontweave@alpha <folder>` | Creates a workspace with a shell and a platform package |
 | `mfe add <name> --react`, `--vue`, `--svelte` or `--angular` | Creates a remote and adds it to `mfe.json` |
 | `mfe dev` | Runs the shell and every local remote |
 | `mfe dev orders` | Runs the shell and `orders`. The other remotes load from their deployed `url` |
@@ -350,6 +350,10 @@ Start with `npx mfe check`. It covers folders, dependencies, React versions, Vit
 - A page that is already open keeps the version of the remotes it has loaded until it is reloaded.
 - A remote runs in the same page as the shell. This is not a security boundary: only load remotes you trust.
 - Installation is tested with npm and pnpm, not with Yarn or Bun. Browser tests run on Chromium only.
+
+## Feedback
+
+Something is unclear or broken? [Open an issue](https://github.com/frontweave/frontweave/issues/new/choose). In this alpha, a note about where you got stuck is as useful as a bug report.
 
 ## License
 

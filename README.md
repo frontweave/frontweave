@@ -29,6 +29,7 @@ Open http://localhost:5270. Sign in with one of the demo account buttons. The da
 | Folder | Content |
 |---|---|
 | `packages/frontweave` | The npm package: runtime, framework adapters, Vite plugins and the `mfe` command |
+| `packages/create-frontweave` | `npm create frontweave`: the code of `mfe init` in a small package without dependencies |
 | `examples/shell` | React shell with sign-in, menu, theme, drawer and command palette |
 | `examples/orders-vue` | Vue remote with shadcn-vue |
 | `examples/stock-svelte` | Svelte remote |
@@ -67,6 +68,15 @@ pnpm mfe init ../my-app
 ```
 
 The new project then depends on your local folder.
+
+## Release
+
+`create-frontweave` writes the version of `frontweave` found in this repository. Give both packages the same version, and publish `frontweave` first.
+
+```sh
+cd packages/frontweave && npm publish --tag alpha
+cd ../create-frontweave && npm publish --tag alpha
+```
 
 ## Design notes
 

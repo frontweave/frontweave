@@ -75,7 +75,7 @@ const parseAdd = (args: string[]): AddCommand => {
 	};
 };
 
-const parseInit = (args: string[]): InitCommand => {
+export const parseInit = (args: string[]): InitCommand => {
 	const { values, positionals } = withOptionError('init', INIT_OPTIONS, () =>
 		parseArgs({ args, options: { title: { type: 'string' } }, allowPositionals: true, strict: true }),
 	);

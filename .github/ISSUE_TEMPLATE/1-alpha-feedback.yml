@@ -1,0 +1,54 @@
+name: Alpha feedback
+description: Tell us how your first try went, even if nothing broke
+labels: [alpha-feedback]
+body:
+  - type: dropdown
+    id: reached
+    attributes:
+      label: How far did you get?
+      options:
+        - I could not create the project
+        - The shell runs
+        - I added a remote
+        - I added pages and links between two remotes
+        - I shared data between the shell and a remote
+    validations:
+      required: true
+  - type: input
+    id: time
+    attributes:
+      label: How long did it take?
+      description: For example 25 minutes
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: Where did you get stuck?
+      description: What you expected, what happened, and what you did next
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: What did you look for in the guide and not find?
+  - type: dropdown
+    id: use
+    attributes:
+      label: Would you use it in a real project?
+      options:
+        - "Yes"
+        - Maybe
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: What is missing, or what convinced you
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: Node version, package manager, operating system, browser

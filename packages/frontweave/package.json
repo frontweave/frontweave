@@ -1,6 +1,6 @@
 {
 	"name": "frontweave",
-	"version": "0.1.0-alpha.0",
+	"version": "0.1.0-alpha.1",
 	"description": "Micro-frontends for Vite: React, Vue, Svelte and Angular apps in one page, each developed and deployed on its own.",
 	"keywords": [
 		"micro-frontend",
@@ -14,6 +14,13 @@
 		"angular"
 	],
 	"license": "MIT",
+	"homepage": "https://github.com/frontweave/frontweave#readme",
+	"bugs": "https://github.com/frontweave/frontweave/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/frontweave/frontweave.git",
+		"directory": "packages/frontweave"
+	},
 	"type": "module",
 	"engines": {
 		"node": "^20.19.0 || >=22.12.0"

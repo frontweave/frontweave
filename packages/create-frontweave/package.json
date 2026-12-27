@@ -1,0 +1,46 @@
+{
+	"name": "create-frontweave",
+	"version": "0.1.0-alpha.1",
+	"description": "Create a micro-frontend workspace with frontweave: npm create frontweave my-app",
+	"keywords": [
+		"micro-frontend",
+		"microfrontends",
+		"module-federation",
+		"vite",
+		"frontweave"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/frontweave/frontweave#readme",
+	"bugs": "https://github.com/frontweave/frontweave/issues",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/frontweave/frontweave.git",
+		"directory": "packages/create-frontweave"
+	},
+	"type": "module",
+	"engines": {
+		"node": "^20.19.0 || >=22.12.0"
+	},
+	"publishConfig": {
+		"access": "public",
+		"tag": "alpha"
+	},
+	"files": [
+		"bin",
+		"dist"
+	],
+	"bin": {
+		"create-frontweave": "bin/create-frontweave.js"
+	},
+	"scripts": {
+		"build": "vite build",
+		"type-check": "tsc -p tsconfig.json",
+		"test": "vitest run",
+		"prepack": "npm run build"
+	},
+	"devDependencies": {
+		"@types/node": "22",
+		"vite": "8.4.6",
+		"vitest": "5.1.2"
+	}
+}
