@@ -1,0 +1,8 @@
+packages:
+  - packages/*
+  - examples/*
+
+packageExtensions:
+  '@analogjs/vite-plugin-angular':
+    peerDependencies:
+      typescript: '*'

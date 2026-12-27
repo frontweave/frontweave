@@ -1,0 +1,23 @@
+{
+	"name": "@demo/orders-vue",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview",
+		"type-check": "vue-tsc --noEmit -p tsconfig.json"
+	},
+	"dependencies": {
+		"mfe-flow": "workspace:*",
+		"vue": "3.5.48",
+		"vue-router": "5.7.7"
+	},
+	"devDependencies": {
+		"@vitejs/plugin-vue": "6.1.2",
+		"typescript": "6.0.3",
+		"vite": "8.4.6",
+		"vue-tsc": "3.4.5"
+	}
+}

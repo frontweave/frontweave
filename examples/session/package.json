@@ -1,0 +1,13 @@
+{
+	"name": "@demo/session",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.tsx"
+	},
+	"devDependencies": {
+		"@types/react": "19.3.4",
+		"react": "19.3.1"
+	}
+}

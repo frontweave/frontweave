@@ -1,0 +1,66 @@
+import type { MountedApp, MountRemoteAppOptions, RemoteAppMount } from './types.js';
+
+export const mountRemoteApp = <Props extends object>(options: MountRemoteAppOptions<Props>): RemoteAppMount<Props> => {
+	const element = document.createElement('div');
+	options.container.append(element);
+	let latestProps = options.props;
+	let mounted: MountedApp<Props> | undefined;
+	let closed = false;
+
+	const close = (): void => {
+		closed = true;
+		element.remove();
+		const app = mounted;
+		mounted = undefined;
+		void app?.unmount();
+	};
+
+	const fail = (error: unknown): void => {
+		if (closed) {
+			return;
+		}
+		close();
+		options.onError(error);
+	};
+
+	const start = async (): Promise<void> => {
+		const remoteApp = await options.load();
+		if (closed) {
+			return;
+		}
+		const mountProps = latestProps;
+		const instance = await remoteApp.mount({
+			element,
+			navigator: options.navigator,
+			props: mountProps,
+			onError: (error) => {
+				if (!closed) {
+					options.onError(error);
+				}
+			},
+		});
+		if (closed) {
+			await instance.unmount();
+			return;
+		}
+		mounted = instance;
+		if (latestProps !== mountProps) {
+			instance.update(latestProps);
+		}
+		options.onReady();
+	};
+
+	void start().catch(fail);
+
+	return {
+		update: (props) => {
+			latestProps = props;
+			mounted?.update(props);
+		},
+		unmount: () => {
+			if (!closed) {
+				close();
+			}
+		},
+	};
+};

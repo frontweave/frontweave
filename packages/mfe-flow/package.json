@@ -1,0 +1,112 @@
+{
+	"name": "mfe-flow",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"files": [
+		"dist",
+		"client.d.ts"
+	],
+	"exports": {
+		"./runtime": {
+			"types": "./dist/runtime/index.d.ts",
+			"default": "./dist/runtime/index.js"
+		},
+		"./react": {
+			"types": "./dist/react/index.d.ts",
+			"default": "./dist/react/index.js"
+		},
+		"./router": {
+			"types": "./dist/router/index.d.ts",
+			"default": "./dist/router/index.js"
+		},
+		"./app": {
+			"types": "./dist/app/index.d.ts",
+			"default": "./dist/app/index.js"
+		},
+		"./react-router": {
+			"types": "./dist/react-router/index.d.ts",
+			"default": "./dist/react-router/index.js"
+		},
+		"./vue": {
+			"types": "./dist/vue/index.d.ts",
+			"default": "./dist/vue/index.js"
+		},
+		"./vue-router": {
+			"types": "./dist/vue-router/index.d.ts",
+			"default": "./dist/vue-router/index.js"
+		},
+		"./svelte": {
+			"types": "./dist/svelte/index.d.ts",
+			"default": "./dist/svelte/index.js"
+		},
+		"./angular": {
+			"types": "./dist/angular/index.d.ts",
+			"default": "./dist/angular/index.js"
+		},
+		"./vite": {
+			"types": "./dist/vite/index.d.ts",
+			"default": "./dist/vite/index.js"
+		},
+		"./client": {
+			"types": "./client.d.ts"
+		}
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.json",
+		"type-check": "tsc -p tsconfig.json --noEmit",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@module-federation/runtime": "2.9.7",
+		"@module-federation/vite": "1.26.3"
+	},
+	"peerDependencies": {
+		"@angular/common": "^22",
+		"@angular/core": "^22",
+		"@angular/platform-browser": "^22",
+		"@angular/router": "^22",
+		"react": ">=18",
+		"react-dom": ">=18",
+		"react-router": "^8",
+		"rxjs": "^7",
+		"svelte": "^5",
+		"vite": "^8",
+		"vue": "^3.5",
+		"vue-router": "^5"
+	},
+	"peerDependenciesMeta": {
+		"@angular/common": { "optional": true },
+		"@angular/core": { "optional": true },
+		"@angular/platform-browser": { "optional": true },
+		"@angular/router": { "optional": true },
+		"react": { "optional": true },
+		"react-dom": { "optional": true },
+		"react-router": { "optional": true },
+		"rxjs": { "optional": true },
+		"svelte": { "optional": true },
+		"vue": { "optional": true },
+		"vue-router": { "optional": true }
+	},
+	"devDependencies": {
+		"@angular/common": "22.3.4",
+		"@angular/compiler": "22.3.4",
+		"@angular/core": "22.3.4",
+		"@angular/platform-browser": "22.3.4",
+		"@angular/router": "22.3.4",
+		"@testing-library/dom": "10.4.2",
+		"@testing-library/react": "16.3.3",
+		"@types/react": "19.3.4",
+		"@types/react-dom": "19.3.0",
+		"jsdom": "31.3.0",
+		"react": "19.3.1",
+		"react-dom": "19.3.1",
+		"react-router": "8.5.5",
+		"rxjs": "7.8.2",
+		"svelte": "5.63.0",
+		"vite": "8.4.6",
+		"vitest": "5.1.2",
+		"vue": "3.5.48",
+		"vue-router": "5.7.7"
+	}
+}
