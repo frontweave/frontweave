@@ -1,0 +1,5 @@
+{
+	"shell": { "path": "apps/shell", "port": 4100 },
+	"remotes": {},
+	"standalone": "@acme/platform/standalone"
+}

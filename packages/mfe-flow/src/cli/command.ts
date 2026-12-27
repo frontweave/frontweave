@@ -12,11 +12,14 @@ export type AddCommand = {
 	title: string | undefined;
 	path: string | undefined;
 };
-export type Command = HelpCommand | DevCommand | CheckCommand | AddCommand;
+export type InitCommand = { kind: 'init'; folder: string; title: string | undefined };
+export type Command = HelpCommand | DevCommand | CheckCommand | AddCommand | InitCommand;
 
-const COMMANDS = ['dev', 'check', 'add'];
+const COMMANDS = ['init', 'dev', 'check', 'add'];
 const CHECK_OPTIONS = ['--offline'];
 const ADD_OPTIONS = ['--react', '--vue', '--svelte', '--angular', '--title', '--path'];
+const INIT_OPTIONS = ['--title'];
+const INIT_USAGE = 'Usage: mfe init [folder] [--title <title>]';
 
 const withOptionError = <T>(command: string, validOptions: readonly string[], parse: () => T): T => {
 	try {
@@ -72,12 +75,25 @@ const parseAdd = (args: string[]): AddCommand => {
 	};
 };
 
+const parseInit = (args: string[]): InitCommand => {
+	const { values, positionals } = withOptionError('init', INIT_OPTIONS, () =>
+		parseArgs({ args, options: { title: { type: 'string' } }, allowPositionals: true, strict: true }),
+	);
+	const [folder = '.', ...extra] = positionals;
+	if (extra.length > 0) {
+		throw new CliError(INIT_USAGE);
+	}
+	return { kind: 'init', folder, title: values.title };
+};
+
 export const parseCommand = (argv: readonly string[]): Command => {
 	const [command, ...args] = argv;
 	if (command === undefined || command === '--help' || command === '-h' || command === 'help') {
 		return { kind: 'help' };
 	}
 	switch (command) {
+		case 'init':
+			return parseInit(args);
 		case 'dev':
 			return parseDev(args);
 		case 'check':

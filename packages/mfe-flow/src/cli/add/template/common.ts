@@ -15,16 +15,19 @@ const BUNDLER_COMPILER_OPTIONS = {
 	types: ['vite/client'],
 };
 
-export const renderBundlerTsconfig = (compilerOptions: Record<string, unknown>): string =>
+export const renderBundlerTsconfig = (
+	compilerOptions: Record<string, unknown>,
+	include: readonly string[] = ['src', 'vite.config.ts'],
+): string =>
 	renderJson({
 		compilerOptions: { ...BUNDLER_COMPILER_OPTIONS, ...compilerOptions },
-		include: ['src', 'vite.config.ts'],
+		include,
 	});
 
 const escapeHtml = (value: string): string =>
 	value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const renderIndexHtml = (title: string, extension: string): string => `<!doctype html>
+export const renderIndexHtml = (title: string, extension: string): string => `<!doctype html>
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
@@ -44,9 +47,11 @@ import App from './App';
 mountStandalone(App);
 `;
 
+export const renderTitleModule = (title: string): string => `export const title = ${JSON.stringify(title)};\n`;
+
 export const entryFiles = (input: TemplateInput, extension: 'ts' | 'tsx'): GeneratedFile[] => [
 	{ path: 'index.html', content: renderIndexHtml(input.title, extension) },
 	{ path: `src/main.${extension}`, content: "import('./bootstrap');\n" },
 	{ path: `src/bootstrap.${extension}`, content: renderBootstrap(input.standalone) },
-	{ path: 'src/title.ts', content: `export const title = ${JSON.stringify(input.title)};\n` },
+	{ path: 'src/title.ts', content: renderTitleModule(input.title) },
 ];

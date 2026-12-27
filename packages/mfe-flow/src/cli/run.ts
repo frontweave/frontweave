@@ -4,6 +4,7 @@ import { CliError } from './errors.js';
 import type { CliIo } from './io.js';
 import { runCheck } from './check/runCheck.js';
 import { runDev } from './dev/runDev.js';
+import { runInit } from './init/runInit.js';
 import { USAGE_LINES } from './usage.js';
 import { loadWorkspace } from './workspace.js';
 
@@ -13,6 +14,9 @@ const execute = async (command: Command, io: CliIo): Promise<number> => {
 			io.log(line);
 		}
 		return 0;
+	}
+	if (command.kind === 'init') {
+		return runInit(command, io);
 	}
 	const loaded = loadWorkspace(io.cwd);
 	switch (command.kind) {

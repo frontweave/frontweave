@@ -72,7 +72,7 @@
 		"build": "tsc -p tsconfig.json",
 		"type-check": "tsc -p tsconfig.json --noEmit",
 		"test": "vitest run",
-		"test:types": "tsc -p test-types/tsconfig.json && tsc -p test-types-unregistered/tsconfig.json"
+		"test:types": "tsc -p test-types/tsconfig.json && tsc -p test-types-unregistered/tsconfig.json && tsc -p test-types-empty/tsconfig.json"
 	},
 	"dependencies": {
 		"@module-federation/runtime": "2.9.7",

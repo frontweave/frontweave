@@ -30,7 +30,11 @@ type RemoteTarget<Remote extends RemoteName, Module extends RemoteModule<Remote>
 	props?: RemoteProps<Remote, Module>;
 };
 
-type RequiredPropsOption<Props extends object> = Record<never, never> extends Props ? unknown : { props: Props };
+type RequiredPropsOption<Props extends object> = [Props] extends [never]
+	? unknown
+	: Record<never, never> extends Props
+		? unknown
+		: { props: Props };
 
 export type RemoteAppViewProps<
 	Remote extends RemoteName = RemoteName,

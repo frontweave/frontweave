@@ -4,7 +4,7 @@ import { CONFIG_FILE } from './constants.js';
 import { parseConfig } from './parseConfig.js';
 import type { LoadedConfig } from './types.js';
 
-const findConfigFile = (directory: string): string | undefined => {
+export const findConfigFile = (directory: string): string | undefined => {
 	const candidate = join(directory, CONFIG_FILE);
 	if (existsSync(candidate)) {
 		return candidate;

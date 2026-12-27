@@ -4,7 +4,22 @@ Micro-frontends Vite multi-framework (React, Vue, Svelte, Angular), sans Nx : ch
 
 Prototype : le package n'est pas publié et son API peut changer.
 
-## Démarrer
+## Créer un projet
+
+```sh
+mfe init mon-projet     # shell React : menu, routing, thème clair et sombre
+cd mon-projet
+pnpm install
+pnpm exec mfe dev       # http://localhost:4100
+pnpm exec mfe add orders --vue
+```
+
+- `apps/shell` est l'application hôte. `packages/platform` contient ce que les apps partagent : type `Platform`, thème, variables CSS.
+- La session n'est pas fournie : l'ajouter à `Platform`, comme dans `examples/platform`.
+- Le package n'est pas publié. Depuis ce dépôt, après `pnpm build:package` : `pnpm mfe init ../mon-projet`. Le projet créé dépend alors du dossier local de `mfe-flow`.
+- pnpm et npm sont testés. Le gestionnaire est celui qui lance la commande.
+
+## Lancer la démo
 
 ```sh
 pnpm install

@@ -1,8 +1,8 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, posix } from 'node:path';
-import type { GeneratedFile } from './template/types.js';
+import type { GeneratedFile } from './add/template/types.js';
 
-export const writeRemoteFiles = async (
+export const writeGeneratedFiles = async (
 	root: string,
 	folder: string,
 	files: readonly GeneratedFile[],

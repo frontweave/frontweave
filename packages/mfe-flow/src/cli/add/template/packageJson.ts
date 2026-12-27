@@ -8,7 +8,7 @@ export const packageNameOf = (specifier: string): string => {
 	return specifier.startsWith('@') ? segments.slice(0, 2).join('/') : (segments[0] ?? specifier);
 };
 
-const versionsOf = (names: readonly string[], sources: readonly Dependencies[]): Record<string, string> =>
+export const versionsOf = (names: readonly string[], sources: readonly Dependencies[]): Record<string, string> =>
 	Object.fromEntries(
 		[...new Set(names)].sort().map((name): [string, string] => [name, resolveVersion(name, sources)]),
 	);

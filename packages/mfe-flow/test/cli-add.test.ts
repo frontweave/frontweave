@@ -248,14 +248,28 @@ describe('mfe add wiring', () => {
 
 describe('mfe add next steps', () => {
 	it.each([
-		['pnpm', 'pnpm-lock.yaml'],
-		['npm', 'package-lock.json'],
-		['yarn', 'yarn.lock'],
-	])('gives the %s commands and the page url', async (manager, lockfile) => {
+		['pnpm', 'pnpm-lock.yaml', 'pnpm exec'],
+		['npm', 'package-lock.json', 'npx'],
+		['yarn', 'yarn.lock', 'yarn'],
+		['bun', 'bun.lock', 'bunx'],
+	])('gives the %s commands and the page url', async (manager, lockfile, exec) => {
 		const { output } = await add(['reports', '--react'], { [lockfile]: '' });
 
 		expect(output).toMatch(new RegExp(`(?<![a-z])${manager} install`));
-		expect(output).toMatch(new RegExp(`(?<![a-z])${manager} exec mfe dev reports`));
+		expect(output).toMatch(new RegExp(`(?<![a-z])${exec} mfe dev reports`));
 		expect(output).toContain('http://localhost:5270/reports');
+	});
+
+	it('detects pnpm from pnpm-workspace.yaml when there is no lockfile', async () => {
+		const { output } = await add(['reports', '--react'], { 'pnpm-workspace.yaml': "packages:\n  - 'apps/*'\n" });
+
+		expect(output).toContain('pnpm exec mfe dev reports');
+	});
+
+	it('prefers a lockfile over pnpm-workspace.yaml', async () => {
+		const { output } = await add(['reports', '--react'], { 'pnpm-workspace.yaml': '', 'yarn.lock': '' });
+
+		expect(output).toContain('yarn mfe dev reports');
+		expect(output).not.toContain('pnpm');
 	});
 });
