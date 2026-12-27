@@ -2,8 +2,7 @@
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/ui.css';
-import { mountRemoteApp, type RemoteApp } from 'mfe-flow/app';
-import { createBrowserNavigator, interceptLinks } from 'mfe-flow/router';
+import { mountStandalone as mountStandaloneApp, type RemoteApp } from 'mfe-flow/app';
 import { createStore } from 'mfe-flow/store';
 import { createSession } from './createSession';
 import { toSession } from './toSession';
@@ -56,15 +55,9 @@ export const mountStandalone = async (app: RemoteApp<NoProps>): Promise<void> =>
 		showError(container, error);
 		return;
 	}
-	const navigator = createBrowserNavigator();
-	interceptLinks(navigator, document);
-	mountRemoteApp<NoProps>({
+	mountStandaloneApp<NoProps>(app, {
 		container,
-		load: () => Promise.resolve(app),
-		navigator,
 		platform: createStandalonePlatform(session),
-		props: {},
-		onReady: () => undefined,
 		onError: (error) => {
 			showError(container, error);
 		},

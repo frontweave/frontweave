@@ -5,22 +5,6 @@ import { mfeRemote } from 'mfe-flow/vite';
 export default defineConfig({
 	plugins: [
 		svelte(),
-		mfeRemote({
-			name: 'stock',
-			exposes: {
-				'./App': './src/App.ts',
-			},
-			shared: [],
-		}),
+		mfeRemote(),
 	],
-	resolve: {
-		dedupe: ['svelte'],
-	},
-	server: {
-		port: 5272,
-	},
-	preview: {
-		port: 5282,
-		strictPort: true,
-	},
 });

@@ -1,8 +1,12 @@
-export interface Register {}
+declare global {
+	namespace MfeFlow {
+		interface Register {}
+	}
+}
 
-export type RegisteredPlatform = Register extends { platform: infer Platform } ? Platform : unknown;
+export type RegisteredPlatform = MfeFlow.Register extends { platform: infer Platform } ? Platform : unknown;
 
-export type RegisteredRemotes = Register extends { remotes: infer Remotes }
+export type RegisteredRemotes = MfeFlow.Register extends { remotes: infer Remotes }
 	? Remotes
 	: Record<string, Record<string, object>>;
 

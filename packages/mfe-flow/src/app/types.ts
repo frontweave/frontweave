@@ -43,3 +43,9 @@ export type MountRemoteAppOptions<Props extends object> = PlatformOption & {
 	onPopupOpenChange?: ((open: boolean) => void) | undefined;
 	onError(error: unknown): void;
 };
+
+export type StandaloneOptions<Props extends object> = PlatformOption & {
+	container?: HTMLElement;
+	props?: Props;
+	onError?(error: unknown): void;
+};

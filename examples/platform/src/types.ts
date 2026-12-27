@@ -1,4 +1,5 @@
 import type { ReadableStore } from 'mfe-flow/store';
+import type mfe from '../../../mfe.json';
 
 export type Role = 'admin' | 'moderator' | 'user';
 
@@ -44,15 +45,14 @@ export type Platform = {
 export type NoProps = Record<string, never>;
 
 type DemoRemotes = {
-	orders: { App: NoProps };
-	stock: { App: NoProps };
-	billing: { App: NoProps };
-	team: { App: NoProps };
+	[Name in keyof typeof mfe.remotes]: { App: NoProps };
 };
 
-declare module 'mfe-flow' {
-	interface Register {
-		platform: Platform;
-		remotes: DemoRemotes;
+declare global {
+	namespace MfeFlow {
+		interface Register {
+			platform: Platform;
+			remotes: DemoRemotes;
+		}
 	}
 }

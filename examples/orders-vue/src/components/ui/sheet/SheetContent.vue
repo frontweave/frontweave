@@ -5,7 +5,6 @@ import type { HTMLAttributes } from 'vue'
 import { XIcon } from '@lucide/vue'
 import { reactiveOmit } from '@vueuse/core'
 import { cn } from 'cn'
-import { usePortalContainer } from 'mfe-flow/vue'
 import {
   DialogClose,
   DialogContent,
@@ -34,11 +33,10 @@ const emits = defineEmits<DialogContentEmits>()
 const delegatedProps = reactiveOmit(props, 'class', 'side', 'showCloseButton')
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
-const portalContainer = usePortalContainer()
 </script>
 
 <template>
-  <DialogPortal :to="portalContainer">
+  <DialogPortal>
     <SheetOverlay />
     <DialogContent
       data-slot="sheet-content"

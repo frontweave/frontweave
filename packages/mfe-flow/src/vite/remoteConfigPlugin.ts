@@ -16,6 +16,6 @@ export const createRemoteConfigPlugin = (): Plugin => ({
 		if (env.command === 'build') {
 			return { base: config.base ?? './' };
 		}
-		return { server: { strictPort: true, origin: resolveServerOrigin(config.server) } };
+		return { server: { strictPort: config.server?.strictPort ?? true, origin: resolveServerOrigin(config.server) } };
 	},
 });

@@ -4,9 +4,13 @@
 	"private": true,
 	"type": "module",
 	"files": [
+		"bin",
 		"dist",
 		"client.d.ts"
 	],
+	"bin": {
+		"mfe": "./bin/mfe.js"
+	},
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts",
@@ -109,6 +113,7 @@
 		"@angular/router": "22.3.4",
 		"@testing-library/dom": "10.4.2",
 		"@testing-library/react": "16.3.3",
+		"@types/node": "22",
 		"@types/react": "19.3.4",
 		"@types/react-dom": "19.3.0",
 		"jsdom": "31.3.0",

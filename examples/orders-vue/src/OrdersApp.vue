@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { RouterView } from 'vue-router';
-import { usePlatform, useStore } from 'mfe-flow/vue';
+import { ConfigProvider } from 'reka-ui';
+import { usePlatform, usePortalContainer, useStore } from 'mfe-flow/vue';
 import { Button } from '@/components/ui/button';
 
 const platform = usePlatform();
+const portalContainer = usePortalContainer();
 const sessionState = useStore(platform.session.state);
 const firstName = computed(() =>
 	sessionState.value.status === 'authenticated' ? sessionState.value.user.firstName : '',
@@ -13,12 +15,14 @@ const count = ref(0);
 </script>
 
 <template>
-	<section class="ui-card" data-testid="orders-app">
-		<p>Framework : Vue</p>
-		<p data-testid="orders-user">{{ firstName }}</p>
-		<Button type="button" @click="count += 1">Compteur : {{ count }}</Button>
-		<RouterView />
-	</section>
+	<ConfigProvider :teleport-to="portalContainer">
+		<section class="ui-card" data-testid="orders-app">
+			<p>Framework : Vue</p>
+			<p data-testid="orders-user">{{ firstName }}</p>
+			<Button type="button" @click="count += 1">Compteur : {{ count }}</Button>
+			<RouterView />
+		</section>
+	</ConfigProvider>
 </template>
 
 <style scoped>

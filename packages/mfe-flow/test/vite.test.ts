@@ -23,7 +23,7 @@ const deployed = { catalog: { url: 'https://catalog.prod' }, cart: { url: 'https
 
 let root = '';
 
-const evaluate = (code: string): unknown => new Function(code.replace('export default', 'return'))();
+const evaluate = (code: string): unknown => new Function(code.replace(/^export const .*$/m, '').replace('export default', 'return'))();
 
 const servedRemotes = async (options: HostOptions) => {
 	const server = await createServer({

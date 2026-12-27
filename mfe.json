@@ -1,0 +1,34 @@
+{
+	"shell": {
+		"path": "examples/shell",
+		"port": 5270,
+		"url": "http://localhost:5280"
+	},
+	"remotes": {
+		"orders": {
+			"path": "examples/orders-vue",
+			"port": 5271,
+			"url": "http://localhost:5281",
+			"title": "Commandes"
+		},
+		"stock": {
+			"path": "examples/stock-svelte",
+			"port": 5272,
+			"url": "http://localhost:5282",
+			"title": "Stock"
+		},
+		"billing": {
+			"path": "examples/billing-angular",
+			"port": 5273,
+			"url": "http://localhost:5283",
+			"title": "Facturation"
+		},
+		"team": {
+			"path": "examples/team-react",
+			"port": 5274,
+			"url": "http://localhost:5284",
+			"title": "Équipe"
+		}
+	},
+	"standalone": "@demo/platform/standalone"
+}

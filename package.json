@@ -8,7 +8,8 @@
 		"build": "pnpm run build:package && pnpm --filter \"./examples/**\" run build",
 		"type-check": "pnpm run build:package && pnpm -r run type-check && pnpm --filter mfe-flow run test:types",
 		"dev": "pnpm run build:package && MFE_LOCAL=catalog,cart pnpm --parallel --filter @demo/host --filter @demo/catalog --filter @demo/cart run dev",
-		"dev:multi": "pnpm run build:package && MFE_LOCAL=orders,stock,billing,team pnpm --parallel --filter @demo/shell --filter @demo/orders-vue --filter @demo/stock-svelte --filter @demo/billing-angular --filter @demo/team-react run dev",
+		"dev:multi": "pnpm run build:package && mfe dev",
+		"mfe": "mfe",
 		"deployed": "pnpm run build:package && VITE_RELEASE=v1 pnpm --filter @demo/catalog --filter @demo/cart run build && pnpm --parallel --filter @demo/catalog --filter @demo/cart run preview",
 		"deployed:multi": "pnpm run build:package && pnpm --filter @demo/shell --filter @demo/orders-vue --filter @demo/stock-svelte --filter @demo/billing-angular --filter @demo/team-react run build && pnpm --parallel --filter @demo/shell --filter @demo/orders-vue --filter @demo/stock-svelte --filter @demo/billing-angular --filter @demo/team-react run preview",
 		"dev:catalog": "pnpm run build:package && MFE_LOCAL=catalog pnpm --parallel --filter @demo/host --filter @demo/catalog run dev",
@@ -18,6 +19,7 @@
 	"devDependencies": {
 		"@playwright/test": "1.66.1",
 		"@types/node": "22",
+		"mfe-flow": "workspace:*",
 		"typescript": "7.1.2"
 	}
 }

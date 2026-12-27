@@ -8,42 +8,55 @@ Prototype : le package n'est pas publié et son API peut changer.
 
 ```sh
 pnpm install
-pnpm dev
+pnpm build:package
+pnpm mfe dev            # le shell et tous les remotes
+pnpm mfe dev team       # le shell et team, le reste vient des adresses déployées
 ```
 
-Ouvrir http://localhost:5170. Les trois apps tournent en local, avec HMR.
+Ouvrir http://localhost:5270.
 
-## Un seul remote en local
+## Ajouter un remote
 
 ```sh
-pnpm deployed      # terminal 1 : catalog et cart buildés en v1 (5181 et 5182)
-pnpm dev:catalog   # terminal 2 : host et catalog en dev, cart vient du build
+pnpm mfe add planning --vue --title "Planning"   # ou --react, --svelte, --angular
+pnpm install
+pnpm mfe dev planning
 ```
 
-`MFE_LOCAL=catalog,cart` choisit les remotes locaux. `CATALOG_URL` et `CART_URL` changent les adresses déployées.
+Le remote apparaît dans le menu du shell. Il n'y a rien d'autre à modifier.
 
-## Utilisation
+## Une seule déclaration : `mfe.json`
+
+```json
+{
+	"shell": { "path": "examples/shell", "port": 5270 },
+	"remotes": {
+		"team": {
+			"path": "examples/team-react",
+			"port": 5274,
+			"url": "https://cdn.example.com/team",
+			"title": "Équipe"
+		}
+	}
+}
+```
 
 ```ts
-// vite.config.ts du remote
-mfeRemote({ name: 'catalog', exposes: { './ProductList': './src/ProductList.tsx' }, shared: ['react', 'react-dom'] })
-
-// vite.config.ts du host
-mfeHost({
-	name: 'host',
-	remotes: { catalog: { url: 'https://cdn.example.com/catalog', localUrl: 'http://localhost:5171' } },
-	shared: ['react', 'react-dom'],
-})
+// vite.config.ts d'un remote, puis du shell
+plugins: [vue(), mfeRemote()]
+plugins: [react(), mfeHost()]
 ```
 
-```tsx
-import definitions from 'virtual:mfe-flow/remotes';
-import { lazyRemote } from 'mfe-flow/react';
-import { createRemotes } from 'mfe-flow/runtime';
+- Le nom, les ports, le fichier exposé (`src/App`), le partage de React et la déduplication en sont déduits.
+- `url` est l'adresse déployée. `MFE_TEAM_URL` la remplace, par exemple en CI.
+- `path` et `port` sont facultatifs pour un remote qui vit dans un autre dépôt.
+- `standalone` (facultatif) est le module dont `mfe add` importe `mountStandalone` pour lancer un remote seul.
+- Dans le shell, `remoteList` de `virtual:mfe-flow/remotes` donne les noms et les titres pour construire le menu.
+- Sans `mfe.json`, `mfeRemote({ name, exposes, shared })` et `mfeHost({ name, remotes, shared })` restent possibles : voir `examples/host` et `examples/catalog`.
 
-const remotes = createRemotes(definitions);
-const ProductList = lazyRemote(remotes, 'catalog', 'ProductList');
-```
+## Vérifier la configuration
+
+`pnpm mfe check` contrôle chaque app et dit comment corriger : dossiers, dépendances, versions de React, réglages Vite, Tailwind, popups, manifestes déployés. `--offline` saute les manifestes.
 
 ## Multi-framework et routing
 
@@ -127,10 +140,12 @@ Un composant React partagé par un package lié du workspace doit être dans `sh
 Les types se déclarent une seule fois, dans le package de l'entreprise :
 
 ```ts
-declare module 'mfe-flow' {
-	interface Register {
-		platform: Platform;
-		remotes: { orders: { App: { highlightId?: number } } };
+declare global {
+	namespace MfeFlow {
+		interface Register {
+			platform: Platform;
+			remotes: { orders: { App: { highlightId?: number } } };
+		}
 	}
 }
 ```
@@ -178,17 +193,17 @@ La démo utilise shadcn dans le shell et `team-react`, shadcn-vue dans `orders-v
 
 ### Popups et drawers d'un remote
 
-Une popup sort du remote pour s'afficher dans `document.body`. Si le remote est lui-même dans un drawer du shell, le drawer la croit étrangère : il se ferme ou bloque la popup. `usePortalContainer()` (React, Vue, Svelte) et `injectPortalContainer()` (Angular) donnent le bon emplacement :
+Une popup sort du remote pour s'afficher dans `document.body`. Si le remote est lui-même dans un drawer du shell, le drawer la croit étrangère : il se ferme ou bloque la popup. `usePortalContainer()` (React, Vue, Svelte) et `injectPortalContainer()` (Angular) donnent le bon emplacement. Une ligne à la racine du remote suffit, sans toucher aux composants shadcn :
 
 ```tsx
-<DialogPrimitive.Portal container={usePortalContainer()}>
+<Portal.Provider container={usePortalContainer()}>   // Portal vient de radix-ui
 ```
 
 ```vue
-<DialogPortal :to="portalContainer">
+<ConfigProvider :teleport-to="portalContainer">   <!-- ConfigProvider vient de reka-ui -->
 ```
 
-À écrire une fois dans chaque composant `ui` qui ouvre un portail. L'élément est retiré avec le remote.
+L'élément est retiré avec le remote.
 
 Côté shell, `onPopupOpenChange` de `RemoteWidget` prévient qu'une popup est ouverte, pour qu'Échap ne ferme pas aussi le drawer. Exemple : `examples/shell/src/RemotePopupLayer.tsx`.
 

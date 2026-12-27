@@ -12,3 +12,5 @@ export type RemoteOptions = {
 	exposes: Record<string, string>;
 	shared: string[];
 };
+
+export type ConfigOptions = { shared?: string[] };

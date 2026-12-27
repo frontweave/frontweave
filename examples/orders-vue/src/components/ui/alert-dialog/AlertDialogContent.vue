@@ -3,7 +3,6 @@ import type { AlertDialogContentEmits, AlertDialogContentProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
 import { cn } from 'cn'
-import { usePortalContainer } from 'mfe-flow/vue'
 import {
   AlertDialogContent,
   AlertDialogOverlay,
@@ -29,11 +28,10 @@ const emits = defineEmits<AlertDialogContentEmits>()
 const delegatedProps = reactiveOmit(props, 'class', 'size')
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
-const portalContainer = usePortalContainer()
 </script>
 
 <template>
-  <AlertDialogPortal :to="portalContainer">
+  <AlertDialogPortal>
     <AlertDialogOverlay
       data-slot="alert-dialog-overlay"
       class="orders:data-[state=open]:animate-in orders:data-[state=closed]:animate-out orders:data-[state=closed]:fade-out-0 orders:data-[state=open]:fade-in-0 orders:bg-black/10 orders:duration-100 orders:supports-backdrop-filter:backdrop-blur-xs orders:fixed orders:inset-0 orders:z-50"

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Provider } from 'react-redux';
 import { Route, Routes } from 'react-router';
-import { useNavigator, usePlatform, useStore } from 'mfe-flow/react';
+import { Portal } from 'radix-ui';
+import { useNavigator, usePlatform, usePortalContainer, useStore } from 'mfe-flow/react';
 import { NavigatorRouter } from 'mfe-flow/react-router';
 import { createTeamStore } from './createTeamStore';
 import MemberEditRoute from './MemberEditRoute';
@@ -21,26 +22,28 @@ const TeamApp = () => {
 	const firstName = sessionState.status === 'authenticated' ? sessionState.user.firstName : '';
 
 	return (
-		<Provider store={store}>
-			<NavigatorRouter navigator={navigator}>
-				<section className={`ui-card ${styles.app}`} data-testid="team-app">
-					<p>Framework : React</p>
-					<p data-testid="team-user">{firstName}</p>
-					<button type="button" className="ui-button" onClick={() => setCount((value) => value + 1)}>
-						{`Compteur : ${count}`}
-					</button>
-					<Routes>
-						<Route index element={<TeamListPage />} />
-						<Route path=":id" element={<TeamDetailPage />}>
-							<Route index element={<MemberProfilePage />} />
-							<Route path="orders" element={<MemberOrdersPage />} />
-						</Route>
-						<Route path=":id/edit" element={<MemberEditRoute />} />
-						<Route path="*" element={<NotFound />} />
-					</Routes>
-				</section>
-			</NavigatorRouter>
-		</Provider>
+		<Portal.Provider container={usePortalContainer()}>
+			<Provider store={store}>
+				<NavigatorRouter navigator={navigator}>
+					<section className={`ui-card ${styles.app}`} data-testid="team-app">
+						<p>Framework : React</p>
+						<p data-testid="team-user">{firstName}</p>
+						<button type="button" className="ui-button" onClick={() => setCount((value) => value + 1)}>
+							{`Compteur : ${count}`}
+						</button>
+						<Routes>
+							<Route index element={<TeamListPage />} />
+							<Route path=":id" element={<TeamDetailPage />}>
+								<Route index element={<MemberProfilePage />} />
+								<Route path="orders" element={<MemberOrdersPage />} />
+							</Route>
+							<Route path=":id/edit" element={<MemberEditRoute />} />
+							<Route path="*" element={<NotFound />} />
+						</Routes>
+					</section>
+				</NavigatorRouter>
+			</Provider>
+		</Portal.Provider>
 	);
 };
 

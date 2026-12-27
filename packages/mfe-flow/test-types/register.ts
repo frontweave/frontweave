@@ -7,9 +7,11 @@ export type TestRemotes = {
 	team: { App: { title?: string }; Card: { memberId: number; compact?: boolean } };
 };
 
-declare module 'mfe-flow' {
-	interface Register {
-		platform: TestPlatform;
-		remotes: TestRemotes;
+declare global {
+	namespace MfeFlow {
+		interface Register {
+			platform: TestPlatform;
+			remotes: TestRemotes;
+		}
 	}
 }

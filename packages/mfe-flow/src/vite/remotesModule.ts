@@ -1,24 +1,35 @@
-import type { Plugin } from 'vite';
+import type { Plugin, ResolvedConfig } from 'vite';
 import type { RemoteDefinition } from '../runtime/types.js';
-import { resolveRemotes } from './resolveRemotes.js';
-import type { HostRemote } from './types.js';
+
+export type RemoteListEntry = { name: string; title: string };
+
+type Command = ResolvedConfig['command'];
 
 const VIRTUAL_ID = 'virtual:mfe-flow/remotes';
 const RESOLVED_ID = `\0${VIRTUAL_ID}`;
 
-export const createRemotesModule = (remotes: Record<string, HostRemote>, localRemotes: string[]): Plugin => {
+const moduleSource = (definitions: Record<string, RemoteDefinition>, remoteList: readonly RemoteListEntry[]): string =>
+	[
+		`export default ${JSON.stringify(definitions)};`,
+		`export const remoteList = ${JSON.stringify(remoteList)};`,
+	].join('\n');
+
+export const createRemotesModule = (
+	remoteList: readonly RemoteListEntry[],
+	resolveDefinitions: (command: Command) => Record<string, RemoteDefinition>,
+): Plugin => {
 	let resolvedRemotes: Record<string, RemoteDefinition> = {};
 
 	return {
 		name: 'mfe-flow:remotes',
 		configResolved(config) {
-			resolvedRemotes = resolveRemotes(remotes, config.command === 'serve' ? localRemotes : []);
+			resolvedRemotes = resolveDefinitions(config.command);
 		},
 		resolveId(id) {
 			return id === VIRTUAL_ID ? RESOLVED_ID : undefined;
 		},
 		load(id) {
-			return id === RESOLVED_ID ? `export default ${JSON.stringify(resolvedRemotes)};` : undefined;
+			return id === RESOLVED_ID ? moduleSource(resolvedRemotes, remoteList) : undefined;
 		},
 	};
 };

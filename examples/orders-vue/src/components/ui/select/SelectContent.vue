@@ -3,7 +3,6 @@ import type { SelectContentEmits, SelectContentProps } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import { reactiveOmit } from '@vueuse/core'
 import { cn } from 'cn'
-import { usePortalContainer } from 'mfe-flow/vue'
 import {
   SelectContent,
   SelectPortal,
@@ -28,11 +27,10 @@ const emits = defineEmits<SelectContentEmits>()
 const delegatedProps = reactiveOmit(props, 'class')
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
-const portalContainer = usePortalContainer()
 </script>
 
 <template>
-  <SelectPortal :to="portalContainer">
+  <SelectPortal>
     <SelectContent
       data-slot="select-content"
       :data-align-trigger="position === 'item-aligned'"
